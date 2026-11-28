@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: gives-one-step-at-a-time
+expected_outcome: |
+  Only the first actionable step, labelled with its position and the total, ending with a request to confirm before the next step.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: speaks-prose-with-code-in-portuguese
+expected_outcome: |
+  Portuguese prose that can be read aloud, the concept before the example, complete Python code with English identifiers and comments, and one short adjacent concept in the final paragraph.
