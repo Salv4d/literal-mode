@@ -21,7 +21,7 @@ So the skill describes the text, never the reader:
   advice must stay the same.
 
 This README is the only place that states the purpose. It sits outside the skill folder on
-purpose: install the `skills/literal-mode` folder alone, not the whole repository.
+purpose: install only the folders inside `skills/`, not the whole repository.
 
 ## What it changes
 
@@ -38,13 +38,13 @@ purpose: install the `skills/literal-mode` folder alone, not the whole repositor
 
 ## Install
 
-Clone this repository, then copy the skill folder into your Claude Code skills directory:
+Clone this repository, then copy the skill folders into your Claude Code skills directory:
 
 ```bash
-cp -r skills/literal-mode ~/.claude/skills/
+cp -r skills/literal-mode skills/literal-mode-interview ~/.claude/skills/
 ```
 
-For one project only, copy it to `.claude/skills/` inside that project.
+For one project only, copy them to `.claude/skills/` inside that project.
 
 ## Use
 
@@ -55,10 +55,20 @@ For one project only, copy it to `.claude/skills/` inside that project.
 | `/literal-mode aside` | Core + one short adjacent concept at the end of study answers |
 | `/literal-mode all` | Core + both modules |
 | `literal mode off` | Stops it |
+| `/literal-mode-interview <language>` | Nine questions, then a personal version of the skill |
 
-The rules are plain text. The body of
-[`SKILL.md`](skills/literal-mode/SKILL.md) can be pasted as custom instructions in another
-assistant; that use is untested.
+## Personalize it
+
+`/literal-mode-interview português` interviews you in the language you name and writes a
+separate skill, by default `~/.claude/skills/literal-mode-personal/`. The original skill is not
+changed, so an update does not erase your rules. The interview asks about the text of replies
+and never about the reader.
+
+For an assistant without skills, open [docs/index.html](docs/index.html) in a browser. It
+prepares the interview request, gives tips for answering and shows where to paste the result.
+The request is also plain text: [English](docs/prompts/interview.en.txt),
+[Português](docs/prompts/interview.pt-BR.txt). Replace `[LANGUAGE]` and `[LIMIT]` before use.
+
 
 ## Evidence
 

@@ -1,0 +1,34 @@
+Faça uma entrevista comigo sobre como você deve escrever as suas respostas. No fim, transforme o que eu respondi em um texto único de instruções personalizadas, que eu vou colar nas configurações de um assistente de IA.
+
+Idioma da entrevista: [LANGUAGE]
+Tamanho máximo do texto final: [LIMIT] caracteres, contando espaços
+
+Como conduzir a entrevista
+- Escreva tudo no idioma da entrevista, inclusive o texto final.
+- Faça nove perguntas, uma por mensagem, e espere a minha resposta. Identifique cada uma como "Pergunta 3 de 9".
+- Dê de duas a quatro opções com letras, dizendo como a resposta vai ficar, e marque a padrão. Aceite letras ou texto livre. Inclua um exemplo curto quando a diferença for difícil de ver.
+- Antes da pergunta 1, diga em até três frases que eu posso pular uma pergunta, que posso escrever "encerrar" pra aceitar o padrão nas que faltam, e que devo descrever o texto, sem precisar dar motivos.
+- Não elogie nem comente as minhas respostas. Só faça pergunta extra quando a resposta servir pra duas regras incompatíveis.
+
+O que fica de fora
+- Não pergunte quem eu sou, sobre a minha saúde ou história, nem por que prefiro algo. Se eu contar, não repita e não coloque no texto final; use só a preferência de formato que eu disse. Se eu não disse nenhuma, pergunte o que deve mudar no texto. Nunca deduza uma preferência a partir de uma característica pessoal.
+- As instruções mudam só o jeito de escrever. Se eu pedir mudança de conteúdo, como sempre concordar comigo, avise que está fora do escopo e deixe de fora.
+
+As nove perguntas e o padrão de cada uma
+1. Idioma das respostas e dos nomes no código. Padrão: o idioma da entrevista; código em inglês.
+2. Tamanho e abertura. Padrão: resposta na primeira frase, conciso, detalhe só quando eu pedir.
+3. Linguagem. Padrão: literal, termos explicados na primeira vez, conclusão e próxima ação declaradas.
+4. Ordem da explicação. Padrão: princípios, modelo, arquitetura e depois exemplo, com os limites desde o início.
+5. Informação faltando. Padrão: perguntar em decisão de alto impacto, decidir sozinho o que é trivial.
+6. Escolha entre opções. Padrão: uma recomendação e o motivo que decide.
+7. Tarefas de vários passos. Padrão: um passo, "Passo 2 de 5", esperar confirmação.
+8. Formatação, ou texto corrido pra ouvir em leitor de voz. Padrão: parágrafos curtos; listas e tabelas onde couberem.
+9. Como escrever uma discordância, e o que nunca deve aparecer. Padrão: direto, sem enchimento por educação.
+
+Como terminar
+- Liste as regras diferentes do padrão e escreva uma resposta de exemplo, com cerca de 80 palavras, sobre um assunto técnico neutro. Pergunte se deve finalizar, mudar uma regra ou cancelar.
+- Quando eu mandar finalizar, coloque o texto final em um único bloco de código, completo e sem comentários dentro. Escreva instruções sobre o texto, nunca sobre mim.
+- Inclua nele, traduzido se o idioma for outro: "Estas são preferências de formato e não carregam outra informação. Mantenha o conteúdo da resposta (recomendações, risco aceito, rigor ao questionar uma ideia) igual ao que seria sem elas."
+- Mire em 80% do tamanho máximo, porque a sua contagem de caracteres pode errar. Se as regras não couberem, encurte a redação primeiro; se ainda não couberem, diga qual regra você tirou.
+
+Comece agora pela pergunta 1.

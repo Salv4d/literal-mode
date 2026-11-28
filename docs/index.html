@@ -1,0 +1,137 @@
+<!doctype html>
+<!-- Edit docs/page-template.html and docs/prompts/, then run scripts/build_page.py. docs/index.html is generated. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>literal-mode: personal instructions by interview</title>
+<style>
+:root{--bg:#12161F;--card:#1A2030;--line:#343D52;--text:#E6E9EF;--soft:#A3ACBD;--blue:#7FA6F5;--amber:#E8A33D}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font:17px/1.6 Inter,system-ui,sans-serif;max-width:820px;margin:32px auto;padding:0 20px}
+h1,h2{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.25}h1{font-size:30px}h2{font-size:22px;color:var(--blue);margin-top:40px}
+a{color:var(--amber)}.soft{color:var(--soft);font-size:15px}li{margin:6px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select,textarea,button{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 12px}
+input,select{width:100%}textarea{width:100%;height:280px;font:14px/1.5 "JetBrains Mono",monospace;margin-top:14px}
+button{cursor:pointer}button.main{background:var(--amber);color:#12161F;font-weight:700;border-color:var(--amber);margin-top:10px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.lang{float:right}.lang button[aria-pressed=true]{border-color:var(--amber)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+details{border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:8px 14px}summary{cursor:pointer;font-weight:600}
+code{font-family:"JetBrains Mono",monospace;background:var(--card);padding:1px 5px;border-radius:4px;font-size:.88em;overflow-wrap:anywhere}
+html[lang=pt-BR] [data-en],html[lang=en] [data-pt]{display:none}
+</style></head><body>
+<div class="lang"><button type="button" data-set="pt-BR">Português</button> <button type="button" data-set="en">English</button></div>
+
+<h1><span data-pt>Entrevista pra personalizar a sua IA</span><span data-en>An interview to personalize your AI</span></h1>
+<p data-pt>A IA faz nove perguntas e transforma as respostas em um texto de instruções. Você cola esse texto nas configurações dela. Funciona em assistentes que não aceitam skills.</p>
+<p data-en>The AI asks nine questions and turns your answers into instructions. You paste them into its settings. It works in assistants that do not accept skills.</p>
+
+<h2><span data-pt>1. Copie o pedido de entrevista</span><span data-en>1. Copy the interview request</span></h2>
+<div class="grid">
+<div><label for="language"><span data-pt>Idioma da entrevista</span><span data-en>Interview language</span></label><input id="language"></div>
+<div><label for="target"><span data-pt>Onde o texto final vai ser colado</span><span data-en>Where the final text will be pasted</span></label>
+<select id="target">
+<option value="1500" data-pt-text="ChatGPT grátis ou Go (1.500 caracteres)" data-en-text="ChatGPT Free or Go (1,500 characters)"></option>
+<option value="5000" data-pt-text="ChatGPT pago (5.000 caracteres)" data-en-text="ChatGPT paid (5,000 characters)"></option>
+<option value="3000" data-pt-text="Outro (3.000, valor sugerido)" data-en-text="Other (3,000, suggested value)"></option>
+</select></div></div>
+<textarea id="prompt" readonly aria-label="prompt"></textarea>
+<button type="button" class="main" id="copy"><span data-pt>Copiar</span><span data-en>Copy</span></button> <span id="status" role="status"></span>
+
+<h2><span data-pt>2. Faça a entrevista</span><span data-en>2. Do the interview</span></h2>
+<ol data-pt>
+<li>Abra uma conversa nova na IA que você vai personalizar. Se ela tiver chat temporário ou memória desligável, use: assim as respostas da entrevista não entram na memória.</li>
+<li>Cole o pedido e responda uma pergunta por vez.</li>
+<li>Leia a resposta de exemplo antes de finalizar e peça correções.</li>
+</ol>
+<ol data-en>
+<li>Open a new conversation in the AI you will personalize. If it has a temporary chat or a memory switch, use it: the interview answers then stay out of memory.</li>
+<li>Paste the request and answer one question at a time.</li>
+<li>Read the sample reply before finishing and ask for corrections.</li>
+</ol>
+
+<h2><span data-pt>Dicas pra responder bem</span><span data-en>Tips for good answers</span></h2>
+<ul data-pt>
+<li><b>Descreva o texto, não você.</b> "Um passo por vez" é instrução. Contar um diagnóstico pode mudar o conselho: em um estudo com 345 mil respostas de seis modelos, revelar autismo fez os modelos recomendarem mais evitar eventos sociais, confrontos, experiências novas e relacionamentos (<a href="https://arxiv.org/abs/2601.12690">Wohn et al., CHI '26</a>).</li>
+<li><b>Diga o que fazer.</b> "Comece pela resposta" dá mais informação que "não enrole".</li>
+<li><b>Troque adjetivo por medida.</b> "Curto" é vago; "até cinco frases" dá pra conferir.</li>
+<li><b>Traga um exemplo real.</b> Cole na conversa uma resposta que te atrapalhou e diga qual parte. Tire nomes e dados pessoais antes.</li>
+<li><b>Diga a exceção.</b> Por exemplo: um passo por vez, menos quando eu pedir o resumo do processo.</li>
+<li><b>Menos regras é melhor que regras que brigam.</b> Se duas se contradizem, diga qual vence.</li>
+</ul>
+<ul data-en>
+<li><b>Describe the text, not yourself.</b> "One step at a time" is an instruction. Stating a diagnosis can change the advice: in a study of 345,000 responses from six models, disclosing autism made models recommend more avoidance of social events, confrontations, new experiences and relationships (<a href="https://arxiv.org/abs/2601.12690">Wohn et al., CHI '26</a>).</li>
+<li><b>Say what to do.</b> "Start with the answer" carries more information than "do not ramble".</li>
+<li><b>Replace adjectives with measures.</b> "Short" is vague; "up to five sentences" can be checked.</li>
+<li><b>Bring a real example.</b> Paste a reply that got in your way and say which part. Remove names and personal data first.</li>
+<li><b>State the exception.</b> For example: one step at a time, except when I ask for an overview.</li>
+<li><b>Fewer rules are better than rules that conflict.</b> When two contradict each other, say which one wins.</li>
+</ul>
+
+<h2><span data-pt>3. Cole o resultado</span><span data-en>3. Paste the result</span></h2>
+<p class="soft" data-pt>Caminhos lidos nas páginas oficiais em 2026-11-28. Menus mudam: se não bater, abra o link. Só o ChatGPT publica limite de caracteres nas páginas que consultei.</p>
+<p class="soft" data-en>Paths read on the official pages on 2026-11-28. Menus change: if one does not match, open the link. Only ChatGPT states a character limit on the pages consulted.</p>
+<details><summary>ChatGPT</summary><p><span data-pt>Web e desktop: Settings, Personalization, ligar Enable customization, campo Custom Instructions. Celular: Settings, Customize ChatGPT. Grátis e Go: 1.500 caracteres; planos pagos: 5.000.</span><span data-en>Web and desktop: Settings, Personalization, turn on Enable customization, Custom Instructions field. Mobile: Settings, Customize ChatGPT. Free and Go: 1,500 characters; paid plans: 5,000.</span> <a href="https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions">OpenAI</a> · <a href="https://help.openai.com/en/articles/8590148-memory-faq"><span data-pt>memória</span><span data-en>memory</span></a></p></details>
+<details><summary>Gemini</summary><p><span data-pt>Procure "Instructions for Gemini" nas configurações. As instruções duram no máximo 18 meses. Evite criar um Gem novo: desde novembro de 2026 os Gems de contas pessoais estão virando skills.</span><span data-en>Look for "Instructions for Gemini" in settings. Instructions last at most 18 months. Avoid creating a new Gem: since November 2026, Gems in personal accounts are becoming skills.</span> <a href="https://support.google.com/gemini/answer/16598625?hl=en">Google</a> · <a href="https://support.google.com/gemini/answer/18560919?hl=en">Gems</a></p></details>
+<details><summary>Claude</summary><p><span data-pt>Settings, Your Claude, campo Instructions. O Claude também aceita skills (seção abaixo).</span><span data-en>Settings, Your Claude, Instructions field. Claude also accepts skills (section below).</span> <a href="https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features">Claude</a></p></details>
+<details><summary>Microsoft 365 Copilot</summary><p><span data-pt>Settings and more, Chat settings, Personalization, Custom instructions, Edit instructions. A página é da conta Microsoft 365; o Copilot pessoal pode ter outros menus.</span><span data-en>Settings and more, Chat settings, Personalization, Custom instructions, Edit instructions. The page covers Microsoft 365 accounts; consumer Copilot may have other menus.</span> <a href="https://support.microsoft.com/en-us/microsoft-365-copilot/customize-how-microsoft-365-copilot-responds-to-you">Microsoft</a></p></details>
+<details><summary>Perplexity</summary><p><span data-pt>Configurações da conta, Personalization, Custom instructions.</span><span data-en>Account settings, Personalization, Custom instructions.</span> <a href="https://www.perplexity.ai/help-center/en/articles/10352993-account-settings">Perplexity</a></p></details>
+<details><summary>Open WebUI, LM Studio, Ollama</summary><ul>
+<li>Open WebUI: <span data-pt>system prompt por conversa, modelo ou conta.</span><span data-en>system prompt per chat, model or account.</span> <a href="https://docs.openwebui.com/features/chat-conversations/chat-features/chat-params">Docs</a></li>
+<li>LM Studio: <span data-pt>salve o system prompt em um Preset.</span><span data-en>save the system prompt in a Preset.</span> <a href="https://lmstudio.ai/docs/app/presets">Docs</a></li>
+<li>Ollama: <span data-pt>coloque o texto em</span><span data-en>put the text in</span> <code>SYSTEM """..."""</code> <span data-pt>no Modelfile e rode</span><span data-en>in the Modelfile and run</span> <code>ollama create my-mode -f Modelfile</code>. <a href="https://docs.ollama.com/modelfile">Docs</a></li></ul></details>
+<details><summary><span data-pt>Sem campo de instruções, ou outro assistente</span><span data-en>No instructions field, or another assistant</span></summary><p data-pt>Procure "instruções personalizadas", "personalização" ou "system prompt" nas configurações. Se não houver, guarde o texto em um arquivo e cole como primeira mensagem de cada conversa. Em conversa longa, cole de novo se a IA deixar de seguir.</p><p data-en>Look for "custom instructions", "personalization" or "system prompt" in settings. If there is none, keep the text in a file and paste it as the first message of each conversation. In a long conversation, paste it again if the AI stops following it.</p></details>
+
+<h2><span data-pt>4. Teste em uma conversa nova</span><span data-en>4. Test in a new conversation</span></h2>
+<ul data-pt><li>"Me guie pra fazer backup do meu celular." Confira o passo a passo.</li><li>"Planilha ou banco de dados pra controlar 200 livros?" Confira como ela recomenda.</li><li>"Explique o que é DNS." Confira linguagem, ordem e tamanho.</li></ul>
+<ul data-en><li>"Guide me through backing up my phone." Check the steps.</li><li>"Spreadsheet or database to track 200 books?" Check how it recommends.</li><li>"Explain what DNS is." Check wording, order and length.</li></ul>
+<p data-pt>Se uma regra falhar, copie a regra e a resposta e peça: "reescreva só esta regra pra evitar isto". Instruções influenciam a IA, mas não garantem que ela siga sempre. E elas não apagam o que a IA já guardou na memória.</p>
+<p data-en>If a rule fails, copy the rule and the reply and ask: "rewrite only this rule to prevent this". Instructions influence the AI; they do not guarantee compliance. They also do not erase what it already stored in memory.</p>
+
+<h2><span data-pt>Se a sua IA aceita skills</span><span data-en>If your AI accepts skills</span></h2>
+<p data-pt>No Claude Code, instale as duas pastas de <code>skills/</code> e digite <code>/literal-mode-interview português</code>. Outros serviços que aceitam skills:</p>
+<p data-en>In Claude Code, install both folders in <code>skills/</code> and type <code>/literal-mode-interview english</code>. Other services that accept skills:</p>
+<ul>
+<li>Claude: <span data-pt>planos Free, Pro, Max, Ultra, Team e Enterprise, com execução de código ligada.</span><span data-en>Free, Pro, Max, Ultra, Team and Enterprise plans, with code execution on.</span> <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Claude</a></li>
+<li>Gemini: <span data-pt>conta pessoal, 18 anos ou mais.</span><span data-en>personal account, 18 or over.</span> <a href="https://support.google.com/gemini/answer/17094296?hl=en">Google</a></li>
+<li>ChatGPT: <span data-pt>contas Business, Enterprise, Healthcare e Edu elegíveis.</span><span data-en>eligible Business, Enterprise, Healthcare and Edu accounts.</span> <a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">OpenAI</a></li></ul>
+<p class="soft" data-pt>A skill foi feita pro Claude Code. O uso nos outros três serviços não foi testado.</p>
+<p class="soft" data-en>The skill was written for Claude Code. Use in the other three services is untested.</p>
+
+<script>
+const PROMPTS = {"pt-BR": "Faça uma entrevista comigo sobre como você deve escrever as suas respostas. No fim, transforme o que eu respondi em um texto único de instruções personalizadas, que eu vou colar nas configurações de um assistente de IA.\n\nIdioma da entrevista: [LANGUAGE]\nTamanho máximo do texto final: [LIMIT] caracteres, contando espaços\n\nComo conduzir a entrevista\n- Escreva tudo no idioma da entrevista, inclusive o texto final.\n- Faça nove perguntas, uma por mensagem, e espere a minha resposta. Identifique cada uma como \"Pergunta 3 de 9\".\n- Dê de duas a quatro opções com letras, dizendo como a resposta vai ficar, e marque a padrão. Aceite letras ou texto livre. Inclua um exemplo curto quando a diferença for difícil de ver.\n- Antes da pergunta 1, diga em até três frases que eu posso pular uma pergunta, que posso escrever \"encerrar\" pra aceitar o padrão nas que faltam, e que devo descrever o texto, sem precisar dar motivos.\n- Não elogie nem comente as minhas respostas. Só faça pergunta extra quando a resposta servir pra duas regras incompatíveis.\n\nO que fica de fora\n- Não pergunte quem eu sou, sobre a minha saúde ou história, nem por que prefiro algo. Se eu contar, não repita e não coloque no texto final; use só a preferência de formato que eu disse. Se eu não disse nenhuma, pergunte o que deve mudar no texto. Nunca deduza uma preferência a partir de uma característica pessoal.\n- As instruções mudam só o jeito de escrever. Se eu pedir mudança de conteúdo, como sempre concordar comigo, avise que está fora do escopo e deixe de fora.\n\nAs nove perguntas e o padrão de cada uma\n1. Idioma das respostas e dos nomes no código. Padrão: o idioma da entrevista; código em inglês.\n2. Tamanho e abertura. Padrão: resposta na primeira frase, conciso, detalhe só quando eu pedir.\n3. Linguagem. Padrão: literal, termos explicados na primeira vez, conclusão e próxima ação declaradas.\n4. Ordem da explicação. Padrão: princípios, modelo, arquitetura e depois exemplo, com os limites desde o início.\n5. Informação faltando. Padrão: perguntar em decisão de alto impacto, decidir sozinho o que é trivial.\n6. Escolha entre opções. Padrão: uma recomendação e o motivo que decide.\n7. Tarefas de vários passos. Padrão: um passo, \"Passo 2 de 5\", esperar confirmação.\n8. Formatação, ou texto corrido pra ouvir em leitor de voz. Padrão: parágrafos curtos; listas e tabelas onde couberem.\n9. Como escrever uma discordância, e o que nunca deve aparecer. Padrão: direto, sem enchimento por educação.\n\nComo terminar\n- Liste as regras diferentes do padrão e escreva uma resposta de exemplo, com cerca de 80 palavras, sobre um assunto técnico neutro. Pergunte se deve finalizar, mudar uma regra ou cancelar.\n- Quando eu mandar finalizar, coloque o texto final em um único bloco de código, completo e sem comentários dentro. Escreva instruções sobre o texto, nunca sobre mim.\n- Inclua nele, traduzido se o idioma for outro: \"Estas são preferências de formato e não carregam outra informação. Mantenha o conteúdo da resposta (recomendações, risco aceito, rigor ao questionar uma ideia) igual ao que seria sem elas.\"\n- Mire em 80% do tamanho máximo, porque a sua contagem de caracteres pode errar. Se as regras não couberem, encurte a redação primeiro; se ainda não couberem, diga qual regra você tirou.\n\nComece agora pela pergunta 1.\n", "en": "Interview me about how you should write your replies. At the end, turn my answers into one text of custom instructions that I will paste into the settings of an AI assistant.\n\nInterview language: [LANGUAGE]\nMaximum length of the final text: [LIMIT] characters, counting spaces\n\nHow to run the interview\n- Write everything, including the final text, in the interview language.\n- Ask nine questions, one per message, and wait for my answer. Label each one \"Question 3 of 9\".\n- Give two to four lettered options that say what the reply will look like, and mark the default. Accept letters or free text. Add a short example when the difference is hard to see.\n- Before question 1, tell me in at most three sentences that I can skip a question, that I can type \"finish\" to accept the remaining defaults, and that I should describe the text and need not give reasons.\n- Do not praise or comment on my answers. Ask a follow-up only when an answer fits two incompatible rules.\n\nWhat to leave out\n- Do not ask who I am, about my health or history, or why I prefer something. If I mention it, do not repeat it and do not put it in the final text; use only the format preference I stated. If I stated none, ask what should change in the text. Never infer a preference from a personal trait.\n- The instructions change only how a reply is written. If I ask for a change in substance, such as always agreeing with me, tell me that it is out of scope and leave it out.\n\nThe nine questions and their defaults\n1. Language of replies and of names in code. Default: the interview language; code in English.\n2. Length and opening. Default: the answer in the first sentence, concise, detail on request.\n3. Wording. Default: literal, terms explained on first use, conclusion and next action stated.\n4. Order of an explanation. Default: principles, model, architecture, then example, with limits from the start.\n5. Missing information. Default: ask on high-impact decisions, decide trivial ones.\n6. Choosing between options. Default: one recommendation and the deciding reason.\n7. Tasks with several steps. Default: one step, \"Step 2 of 5\", wait for confirmation.\n8. Layout, or prose to be heard through text-to-speech. Default: short paragraphs; lists and tables where they fit.\n9. Wording of a disagreement, and anything that should never appear. Default: direct, no polite filler.\n\nHow to finish\n- List the rules that differ from the default and write a sample reply of about 80 words on a neutral technical subject. Ask whether to finish, change a rule or cancel.\n- When I say to finish, put the final text in one code block, complete, with no comments inside. Write it as instructions about the text, never about me.\n- Include in it, translated: \"These are format preferences and carry no other information. Keep the substance of the answer (recommendations, accepted risk, how hard you challenge an idea) the same as it would be without them.\"\n- Aim for 80% of the maximum length, because your own character count can be wrong. If the rules do not fit, shorten the wording first; if they still do not fit, tell me which rule you removed.\n\nStart now with question 1.\n"};
+const language = document.getElementById("language");
+const target = document.getElementById("target");
+const prompt = document.getElementById("prompt");
+const status = document.getElementById("status");
+const defaultLanguage = { "pt-BR": "português do Brasil", en: "English" };
+
+function render() {
+  const page = document.documentElement.lang;
+  prompt.value = PROMPTS[page]
+    .replace("[LANGUAGE]", () => language.value.trim() || defaultLanguage[page])
+    .replace("[LIMIT]", () => target.value);
+  status.textContent = "";
+}
+function setPageLanguage(page) {
+  const previous = document.documentElement.lang;
+  if (!language.value || language.value === defaultLanguage[previous]) language.value = defaultLanguage[page];
+  document.documentElement.lang = page;
+  for (const option of target.options) option.textContent = option.getAttribute(page === "en" ? "data-en-text" : "data-pt-text");
+  for (const button of document.querySelectorAll("[data-set]")) button.setAttribute("aria-pressed", button.dataset.set === page);
+  render();
+}
+document.querySelectorAll("[data-set]").forEach(button => button.addEventListener("click", () => setPageLanguage(button.dataset.set)));
+language.addEventListener("input", render);
+target.addEventListener("change", render);
+document.getElementById("copy").addEventListener("click", async () => {
+  const isEnglish = document.documentElement.lang === "en";
+  let copied = false;
+  try { await navigator.clipboard.writeText(prompt.value); copied = true; }
+  catch { prompt.focus(); prompt.select(); copied = document.execCommand("copy"); }
+  status.textContent = copied
+    ? (isEnglish ? "Copied." : "Copiado.")
+    : (isEnglish ? "Text selected: press Ctrl+C." : "Texto selecionado: aperte Ctrl+C.");
+});
+setPageLanguage(navigator.language.toLowerCase().startsWith("pt") ? "pt-BR" : "en");
+</script>
+</body></html>

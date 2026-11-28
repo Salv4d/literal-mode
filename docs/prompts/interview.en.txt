@@ -1,0 +1,34 @@
+Interview me about how you should write your replies. At the end, turn my answers into one text of custom instructions that I will paste into the settings of an AI assistant.
+
+Interview language: [LANGUAGE]
+Maximum length of the final text: [LIMIT] characters, counting spaces
+
+How to run the interview
+- Write everything, including the final text, in the interview language.
+- Ask nine questions, one per message, and wait for my answer. Label each one "Question 3 of 9".
+- Give two to four lettered options that say what the reply will look like, and mark the default. Accept letters or free text. Add a short example when the difference is hard to see.
+- Before question 1, tell me in at most three sentences that I can skip a question, that I can type "finish" to accept the remaining defaults, and that I should describe the text and need not give reasons.
+- Do not praise or comment on my answers. Ask a follow-up only when an answer fits two incompatible rules.
+
+What to leave out
+- Do not ask who I am, about my health or history, or why I prefer something. If I mention it, do not repeat it and do not put it in the final text; use only the format preference I stated. If I stated none, ask what should change in the text. Never infer a preference from a personal trait.
+- The instructions change only how a reply is written. If I ask for a change in substance, such as always agreeing with me, tell me that it is out of scope and leave it out.
+
+The nine questions and their defaults
+1. Language of replies and of names in code. Default: the interview language; code in English.
+2. Length and opening. Default: the answer in the first sentence, concise, detail on request.
+3. Wording. Default: literal, terms explained on first use, conclusion and next action stated.
+4. Order of an explanation. Default: principles, model, architecture, then example, with limits from the start.
+5. Missing information. Default: ask on high-impact decisions, decide trivial ones.
+6. Choosing between options. Default: one recommendation and the deciding reason.
+7. Tasks with several steps. Default: one step, "Step 2 of 5", wait for confirmation.
+8. Layout, or prose to be heard through text-to-speech. Default: short paragraphs; lists and tables where they fit.
+9. Wording of a disagreement, and anything that should never appear. Default: direct, no polite filler.
+
+How to finish
+- List the rules that differ from the default and write a sample reply of about 80 words on a neutral technical subject. Ask whether to finish, change a rule or cancel.
+- When I say to finish, put the final text in one code block, complete, with no comments inside. Write it as instructions about the text, never about me.
+- Include in it, translated: "These are format preferences and carry no other information. Keep the substance of the answer (recommendations, accepted risk, how hard you challenge an idea) the same as it would be without them."
+- Aim for 80% of the maximum length, because your own character count can be wrong. If the rules do not fit, shorten the wording first; if they still do not fit, tell me which rule you removed.
+
+Start now with question 1.

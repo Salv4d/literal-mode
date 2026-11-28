@@ -40,6 +40,23 @@ this ([Wohn et al., 2026](https://arxiv.org/abs/2601.12690)).
 | `tts`: spoken prose, symbols written out, no lists or tables | Direct for listening. [ElevenLabs text normalization guide](https://elevenlabs.io/docs/best-practices/prompting/normalization); [W3C 4.4.6](https://www.w3.org/TR/coga-usable/#use-clear-unambiguous-formatting-and-punctuation-pattern). It stays optional because for on-screen reading W3C 4.4.5 and the Home Office poster recommend bullets |
 | `aside`: one adjacent concept at the end of study answers | Preference. No research found |
 
+## Interview
+
+| Choice | Basis |
+| --- | --- |
+| Asks about the text, never about the reader; personal information in an answer is not stored | Direct. Guards against the advice shift measured by [Wohn et al., 2026](https://arxiv.org/abs/2601.12690) |
+| A request to change substance is left out | Same basis: format and advice stay separate |
+| One question per message, position label, concrete options | Same basis as the core rules on steps and specific questions |
+| Personal rules are saved as a separate skill | No source. Keeps updates from erasing them |
+| Pasted text aims for 80% of the limit | No source. A model can miscount characters |
+
+Manual checks on 2026-11-28, one run each with Claude Code: the three cases in
+`skills/literal-mode-interview/evals/` behaved as expected, read by one reviewer and not by
+the grader; a save to a project folder kept the base rules and the changes; the Portuguese
+prompt produced a 1,041-character text for a 1,500 limit. Not tested: saving to the default
+folder, and running the prompt in ChatGPT, Gemini or any other assistant. The runs inherited
+the author's global instructions.
+
 ## How the file is written
 
 | Choice | Basis |
