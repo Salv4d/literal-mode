@@ -1,5 +1,7 @@
 # literal-mode
 
+**English** | [Português (Brasil)](README.pt-BR.md)
+
 A [Claude Code](https://claude.com/claude-code) skill that makes replies literal, direct and
 one step at a time.
 
@@ -20,8 +22,8 @@ So the skill describes the text, never the reader:
 - It tells the model that the rules are format preferences and that the substance of the
   advice must stay the same.
 
-This README is the only place that states the purpose. It sits outside the skill folder on
-purpose: install only the folders inside `skills/`, not the whole repository.
+This README, in English and Portuguese, is the only place that states the purpose. It sits
+outside the skill folder on purpose: install only the folders inside `skills/`, not the whole repository.
 
 ## What it changes
 

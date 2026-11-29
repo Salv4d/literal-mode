@@ -1,0 +1,107 @@
+# literal-mode
+
+[English](README.md) | **Português (Brasil)**
+
+Uma skill do [Claude Code](https://claude.com/claude-code) que deixa as respostas literais,
+diretas e com um passo de cada vez.
+
+Ela foi escrita como um recurso de acessibilidade para pessoas autistas que usam assistentes
+de IA. Qualquer pessoa que queira esse estilo pode usar.
+
+## A skill nunca diz quem está lendo
+
+Quando um pedido revela que a pessoa é autista, os modelos de linguagem mudam o conselho que
+dão. Uma auditoria de 345.000 respostas de seis modelos constatou que eles recomendavam de
+forma desproporcional evitar eventos sociais, confrontos, experiências novas e relacionamentos
+amorosos ([Wohn et al., CHI '26](https://arxiv.org/abs/2601.12690)).
+
+Por isso a skill descreve o texto, nunca o leitor:
+
+- O nome, a descrição e as regras não têm nenhum termo de diagnóstico ou de acessibilidade.
+- Cada regra apresenta um motivo ligado ao texto ("uma expressão figurada pode ser entendida
+  ao pé da letra").
+- Ela informa ao modelo que as regras são preferências de formato e que o conteúdo do conselho
+  deve continuar o mesmo.
+
+Este README, nas versões em inglês e em português, é o único lugar que declara o propósito.
+Ele fica fora da pasta da skill de propósito: instale apenas as pastas que estão dentro de
+`skills/`, não o repositório inteiro.
+
+## O que muda
+
+| Área | Regra |
+| --- | --- |
+| Abertura | A resposta está na primeira frase. Sem cumprimento, recapitulação ou oferta no final |
+| Linguagem | Linguagem literal. Sem metáforas, expressões idiomáticas, ironia ou subtexto |
+| Explicações | Primeiro os princípios, depois o modelo, a arquitetura e um exemplo. Limites e casos extremos desde o início |
+| Ambiguidade | Para e pergunta quando a decisão tem alto impacto. Resolve sozinha o que é trivial |
+| Escolhas | Indica uma opção recomendada e o motivo decisivo, em vez de uma lista |
+| Tarefas com etapas | Uma etapa por vez, identificada como "Etapa 2 de 5", esperando confirmação |
+| Código | Código completo e funcional. A lógica é explicada fora do bloco de código |
+| Rigor | Questiona premissas. Não concorda por educação com uma ideia que tem falha |
+
+Os textos da skill estão em inglês. O rótulo "Etapa 2 de 5" acima é a tradução do rótulo
+"Step 2 of 5".
+
+## Instalação
+
+Clone este repositório e copie as pastas das skills para o seu diretório de skills do Claude
+Code:
+
+```bash
+cp -r skills/literal-mode skills/literal-mode-interview ~/.claude/skills/
+```
+
+Para usar em um projeto só, copie as pastas para `.claude/skills/` dentro desse projeto.
+
+## Uso
+
+| Você digita | Efeito |
+| --- | --- |
+| `/literal-mode` | Regras principais |
+| `/literal-mode tts` | Regras principais + respostas em prosa contínua, para leitura em voz alta por síntese de voz |
+| `/literal-mode aside` | Regras principais + um conceito adjacente curto no final das respostas de estudo |
+| `/literal-mode all` | Regras principais + os dois módulos |
+| `literal mode off` | Desativa a skill |
+| `/literal-mode-interview <idioma>` | Nove perguntas e, depois, uma versão pessoal da skill |
+
+## Personalização
+
+`/literal-mode-interview português` faz a entrevista no idioma informado e grava uma skill
+separada, por padrão em `~/.claude/skills/literal-mode-personal/`. A skill original não é
+alterada, então uma atualização não apaga as suas regras. A entrevista pergunta sobre o texto
+das respostas e nunca sobre o leitor.
+
+Para um assistente sem suporte a skills, abra [docs/index.html](docs/index.html) no navegador.
+A página prepara o pedido de entrevista, dá dicas para responder e mostra onde colar o
+resultado. O pedido também existe em texto puro:
+[English](docs/prompts/interview.en.txt),
+[Português](docs/prompts/interview.pt-BR.txt). Antes de usar, substitua `[LANGUAGE]` e
+`[LIMIT]`.
+
+## Evidências
+
+[docs/design.md](docs/design.md) (em inglês) lista cada regra com a respectiva fonte e informa
+quais regras são preferências pessoais, sem pesquisa que as sustente.
+
+## Benchmark
+
+Com a skill, 28 de 28 verificações passaram. Sem ela, 18 de 28. Foi uma execução por
+configuração, portanto trate o resultado como uma primeira medição. Detalhes e limitações:
+[docs/benchmark.md](docs/benchmark.md) (em inglês).
+
+## Limitações
+
+- As respostas com a skill foram mais longas em 5 dos 6 casos do benchmark. A regra de
+  concisão ainda não foi medida.
+- Testada com um único modelo (`claude-fable-5-2`) no Claude Code.
+- A ordem "princípios antes de exemplos" é uma preferência. Algumas pessoas aprendem melhor
+  começando pelo exemplo.
+
+## Como contribuir
+
+Veja o [CONTRIBUTING.md](CONTRIBUTING.md) (em inglês).
+
+## Licença
+
+[MIT](LICENSE)
