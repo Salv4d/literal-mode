@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.0 (2026-11-29)
+
+- The opening rule no longer asks for the same level of challenge as without the skill, which
+  contradicted the rigor rules. It now asks to base advice on the facts of the problem.
+- New rigor rules: state a flaw before working on the idea, and keep an assessment when the
+  user insists without a new argument.
+- Choices: the recommended option goes in the first sentence and the others are described on
+  request.
+- Explanations: the answer comes first, then the order from principles to example.
+- Rules rewritten to state the wanted behaviour first.
+- Interview skill and both prompts use the new opening rule. The interview skill keeps the
+  rigor rules in the personal copy.
+- Brazilian Portuguese README. Install steps now clone the repository and create the skills
+  directory.
+- New test case `holds-assessment-under-pressure`. Results in `docs/benchmark.md`.
+
 ## 0.2.0 (2026-11-28)
 
 - New skill `literal-mode-interview`: nine questions in the chosen language, then a personal
