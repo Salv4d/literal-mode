@@ -16,6 +16,7 @@ this ([Wohn et al., 2026](https://arxiv.org/abs/2601.12690)).
 | --- | --- |
 | Literal, unambiguous wording; no metaphors, irony or subtext | Direct. [W3C 4.4.4 Use Literal Language](https://www.w3.org/TR/coga-usable/#use-literal-language-pattern); [UK Home Office poster](https://ukhomeoffice.github.io/accessibility-posters/autism) ("Don't use figures of speech and idioms"); meta-analysis of 41 studies, Hedges' g = −0.57, with the gap small and non-significant when groups were matched on language ability ([Kalandadze et al., 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5843023/)) |
 | Standard technical names that are figurative ("deadlock") are allowed | No source. Stops the literal rule from banning correct terminology |
+| Verbs that state the operation ("assigns", "sends") around those names | Same basis as literal wording. No measured effect in the test cases |
 | Answer in the first sentence; concise; no repetition | Direct. [W3C 4.4.5 Keep Text Succinct](https://www.w3.org/TR/coga-usable/#keep-text-succinct-pattern); [W3C 4.6.3 Avoid Too Much Content](https://www.w3.org/TR/coga-usable/#avoid-too-much-content-pattern); practitioners rated LLM replies to autistic adults "overly wordy, vague, and overwhelming" ([Carik et al., 2025](https://arxiv.org/abs/2503.17504)) |
 | Short paragraphs, one topic each, main point first | Direct. [W3C 4.4.5](https://www.w3.org/TR/coga-usable/#keep-text-succinct-pattern) |
 | State what would be left implied: the conclusion, what is needed from the user, the next action | Direct. [W3C 4.4.12 Explain Implied Content](https://www.w3.org/TR/coga-usable/#explain-implied-content-pattern) |
@@ -24,14 +25,15 @@ this ([Wohn et al., 2026](https://arxiv.org/abs/2601.12690)).
 | "Step 2 of 5" position label when the total is known | Direct. [W3C 4.2.4 Make Each Step Clear](https://www.w3.org/TR/coga-usable/#make-each-step-clear-pattern). The pattern also recommends showing the pending steps; that conflicts with the rule above, so only the counter is used |
 | Stop and ask on high-impact ambiguity; decide trivial things alone | Indirect. Intolerance of uncertainty correlates with anxiety in autistic people, pooled r = 0.62 ([Jenkinson et al., 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7539603/)) |
 | Questions are specific, with the options and the consequence of each | Direct. Adapted, more specific interview questions improved ratings most for autistic interviewees ([Maras et al., 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8108109/)); [W3C 4.8.3](https://www.w3.org/TR/coga-usable/#clearly-state-the-results-and-disadvantages-of-actions-options-and-selections-pattern) |
-| Name the one superior option instead of listing alternatives | Indirect. Adults with autism spectrum conditions reported decision-making problems and avoidance more often than the comparison group ([Luke et al., 2012](https://doi.org/10.1177/1362361311415876)); W3C 4.6.3 advises five or fewer main choices |
+| Name the one superior option in the first sentence; describe the others on request | Indirect. Adults with autism spectrum conditions reported decision-making problems and avoidance more often than the comparison group ([Luke et al., 2012](https://doi.org/10.1177/1362361311415876)); W3C 4.6.3 advises five or fewer main choices |
 | When no option is clearly superior, say so and name the deciding criterion | No source. Follows from the rule "say when there is no consensus" |
-| Principles, then model, then architecture, then example | Preference. No research found for this order |
+| After the first-sentence answer: principles, then model, then architecture, then example | Preference. No research found for this order |
 | Limits and edge cases in the first explanation | Preference. No direct research found |
 | When full precision does not fit, say which part is left out | No source. Resolves the conflict between "concise" and "no temporary simplification" |
-| Question premises, no polite validation, flag assumptions | General, not autism-specific. Five AI assistants were consistently sycophantic across four tasks ([Sharma et al., 2023](https://arxiv.org/abs/2310.13548)) |
+| Question premises, state a flaw before working on the idea, agree only with support, flag assumptions | General, not autism-specific. Five AI assistants were consistently sycophantic across four tasks ([Sharma et al., 2023](https://arxiv.org/abs/2310.13548)) |
+| Keep an assessment under insistence; change it for a fact or an argument | Indirect. Same study: assistants gave up correct answers when the user questioned them |
 | Complete code, English identifiers and commit messages, logic explained outside the block | Preference |
-| "These are format preferences; keep the substance of the answer the same" | Direct. Guards against the advice shift measured by [Wohn et al., 2026](https://arxiv.org/abs/2601.12690) |
+| "Preferences about the text": base recommendations and risk on the facts, challenge flawed ideas in full | Indirect. Intended to guard against the advice shift measured by [Wohn et al., 2026](https://arxiv.org/abs/2601.12690). This wording has not been tested against that shift. The earlier wording asked for the same level of challenge as without the rules, which contradicted the rigor rules |
 
 ## Optional modules
 
@@ -62,7 +64,7 @@ the author's global instructions.
 | Choice | Basis |
 | --- | --- |
 | Each rule carries a short reason, written about the text and never about the reader | [Anthropic: add context to improve performance](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#add-context-to-improve-performance) |
-| Rules say what to do where possible | [Anthropic: tell Claude what to do instead of what not to do](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#control-the-format-of-responses) |
+| A rule states the wanted behaviour first and adds an exclusion where the limit has to be explicit | [Anthropic: tell Claude what to do instead of what not to do](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#control-the-format-of-responses). In counting and keyword tasks, compliance was lower with several negated and avoidance wordings, with differences between models and wordings ([Zhan et al., 2026](https://arxiv.org/abs/2610.05278)). No study found on style rules |
 | Both modules live inside `SKILL.md`, not in separate files | Test finding: in a headless run the model was denied read access to separate module files |
 
 ## Considered and left out

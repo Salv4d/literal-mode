@@ -40,7 +40,7 @@ there is none. This question is not counted in the nine below.
 - A skipped question keeps the default. `finish` keeps the default for every remaining
   question and goes to the review.
 - When an answer fits two incompatible rules, ask one follow-up before the next question.
-- Do not comment on or praise the answers.
+- Go from each answer straight to the next question, without comment or praise.
 
 ## The nine questions
 
@@ -79,9 +79,12 @@ The personal `SKILL.md` has:
   characters, that lists the format preferences and says to use it when the user types the
   command or asks for personal literal mode. It says nothing about the reader.
 - The rules, written about the text and as instructions on what to do.
-- This rule, translated: the rules are format preferences and carry no other information; the
-  substance of an answer (what is recommended, how much risk is accepted, how hard an idea is
-  challenged) stays the same as it would be without them.
+- This rule, translated: "These rules express preferences about the text. Base what you
+  recommend and how much risk you accept on the facts of the problem. Challenge flawed ideas
+  in full."
+- The rigor rules of the base skill, translated. The answer to question 9 changes how a
+  disagreement is worded. A request for agreement in that answer is a change in substance:
+  say so in the review and leave it out.
 - This rule, translated: apply the rules from now until the user says to stop.
 
 Where the result goes:

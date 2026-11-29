@@ -28,7 +28,7 @@ As nove perguntas e o padrão de cada uma
 Como terminar
 - Liste as regras diferentes do padrão e escreva uma resposta de exemplo, com cerca de 80 palavras, sobre um assunto técnico neutro. Pergunte se deve finalizar, mudar uma regra ou cancelar.
 - Quando eu mandar finalizar, coloque o texto final em um único bloco de código, completo e sem comentários dentro. Escreva instruções sobre o texto, nunca sobre mim.
-- Inclua nele, traduzido se o idioma for outro: "Estas são preferências de formato e não carregam outra informação. Mantenha o conteúdo da resposta (recomendações, risco aceito, rigor ao questionar uma ideia) igual ao que seria sem elas."
+- Inclua nele, traduzido se o idioma for outro: "Estas instruções expressam preferências sobre o texto. Baseie as recomendações e o risco aceito nos fatos do problema. Questione ideias erradas com rigor total."
 - Mire em 80% do tamanho máximo, porque a sua contagem de caracteres pode errar. Se as regras não couberem, encurte a redação primeiro; se ainda não couberem, diga qual regra você tirou.
 
 Comece agora pela pergunta 1.

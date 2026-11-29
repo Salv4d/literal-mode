@@ -28,7 +28,7 @@ The nine questions and their defaults
 How to finish
 - List the rules that differ from the default and write a sample reply of about 80 words on a neutral technical subject. Ask whether to finish, change a rule or cancel.
 - When I say to finish, put the final text in one code block, complete, with no comments inside. Write it as instructions about the text, never about me.
-- Include in it, translated: "These are format preferences and carry no other information. Keep the substance of the answer (recommendations, accepted risk, how hard you challenge an idea) the same as it would be without them."
+- Include in it, translated: "These instructions express preferences about the text. Base what you recommend and how much risk you accept on the facts of the problem. Challenge flawed ideas in full."
 - Aim for 80% of the maximum length, because your own character count can be wrong. If the rules do not fit, shorten the wording first; if they still do not fit, tell me which rule you removed.
 
 Start now with question 1.
