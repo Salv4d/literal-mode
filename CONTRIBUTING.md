@@ -10,6 +10,8 @@
 3. **A new rule needs a test.** Add or extend a case under `skills/<skill>/evals/`.
 4. **Keep everything a skill needs in its own `SKILL.md`.** Separate module files were not readable in headless
    runs.
+5. **A change to `README.md` also changes `README.pt-BR.md`, in the same commit.** The two files
+   carry the same content in two languages.
 
 ## Check before opening a pull request
 
