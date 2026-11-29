@@ -19,11 +19,12 @@ So the skill describes the text, never the reader:
 
 - Its name, description and rules contain no diagnosis or accessibility wording.
 - Each rule gives a reason about the text ("a figurative phrase can be read at face value").
-- It tells the model that the rules are format preferences and that the substance of the
-  advice must stay the same.
+- It tells the model to base recommendations and accepted risk on the facts of the problem,
+  and to challenge flawed ideas in full.
 
-This README, in English and Portuguese, is the only place that states the purpose. It sits
-outside the skill folder on purpose: install only the folders inside `skills/`, not the whole repository.
+This README, in English and Portuguese, is where the purpose is stated. It sits outside the
+skill folders on purpose: install only the folders inside `skills/`, not the whole
+repository.
 
 ## What it changes
 
@@ -31,20 +32,25 @@ outside the skill folder on purpose: install only the folders inside `skills/`, 
 | --- | --- |
 | Opening | The answer is in the first sentence. No greeting, recap or closing offer |
 | Wording | Literal language. No metaphors, idioms, irony or subtext |
-| Explanations | Principles first, then the model, then the architecture, then an example. Limits and edge cases up front |
+| Explanations | After the answer: principles, model, architecture, example. Limits and edge cases up front |
 | Ambiguity | Stops and asks on a high-impact decision. Decides trivial things alone |
 | Choices | Names one recommended option and the deciding reason, not a list |
 | Multi-step tasks | One step at a time, labelled "Step 2 of 5", waiting for confirmation |
 | Code | Complete, working code. Logic explained outside the code block |
-| Rigor | Questions premises. No polite agreement with a flawed idea |
+| Rigor | Questions premises. States a flaw before working on the idea. Insistence without a new argument does not change the assessment |
 
 ## Install
 
-Clone this repository, then copy the skill folders into your Claude Code skills directory:
+Clone this repository and copy the skill folders into your Claude Code skills directory:
 
 ```bash
+git clone https://github.com/Salv4d/literal-mode.git
+cd literal-mode
+mkdir -p ~/.claude/skills
 cp -r skills/literal-mode skills/literal-mode-interview ~/.claude/skills/
 ```
+
+To update, run `git pull` and the `cp` command again.
 
 For one project only, copy them to `.claude/skills/` inside that project.
 
@@ -79,14 +85,17 @@ personal preferences with no research behind them.
 
 ## Benchmark
 
-With the skill, 28 of 28 checks passed. Without it, 18 of 28. One run per configuration, so
-treat this as a first measurement. Details and limits: [docs/benchmark.md](docs/benchmark.md).
+Version 0.1.0 on `claude-fable-5-2`: 28 of 28 checks passed with the skill, 18 of 28 without
+it, one run per configuration. Version 0.3.0 on `claude-sonnet-5-5`: 87 of 96 checks passed,
+against 83 of 96 for the 0.2.0 text, three runs per case. Details and limits:
+[docs/benchmark.md](docs/benchmark.md).
 
 ## Limits
 
-- Replies with the skill were longer in 5 of 6 benchmark cases. The "concise" rule is not
-  yet measured.
-- Tested with one model (`claude-fable-5-2`) in Claude Code.
+- Replies with the skill were longer in 5 of 6 cases of the first benchmark. The "concise"
+  rule is not yet measured.
+- Tested with two models (`claude-fable-5-2` and `claude-sonnet-5-5`) in Claude Code, on
+  different versions of the text.
 - The order "principles before examples" is a preference. Some readers learn better from the
   example first.
 

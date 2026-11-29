@@ -20,12 +20,12 @@ Por isso a skill descreve o texto, nunca o leitor:
 - O nome, a descrição e as regras não têm nenhum termo de diagnóstico ou de acessibilidade.
 - Cada regra apresenta um motivo ligado ao texto ("uma expressão figurada pode ser entendida
   ao pé da letra").
-- Ela informa ao modelo que as regras são preferências de formato e que o conteúdo do conselho
-  deve continuar o mesmo.
+- Ela manda o modelo basear as recomendações e o risco aceito nos fatos do problema e
+  questionar ideias erradas com rigor total.
 
-Este README, nas versões em inglês e em português, é o único lugar que declara o propósito.
-Ele fica fora da pasta da skill de propósito: instale apenas as pastas que estão dentro de
-`skills/`, não o repositório inteiro.
+O propósito é declarado neste README, nas versões em inglês e em português. Ele fica fora das
+pastas das skills de propósito: instale apenas as pastas que estão dentro de `skills/`, não o
+repositório inteiro.
 
 ## O que muda
 
@@ -33,14 +33,14 @@ Ele fica fora da pasta da skill de propósito: instale apenas as pastas que est�
 | --- | --- |
 | Abertura | A resposta está na primeira frase. Sem cumprimento, recapitulação ou oferta no final |
 | Linguagem | Linguagem literal. Sem metáforas, expressões idiomáticas, ironia ou subtexto |
-| Explicações | Primeiro os princípios, depois o modelo, a arquitetura e um exemplo. Limites e casos extremos desde o início |
+| Explicações | Depois da resposta: princípios, modelo, arquitetura e exemplo. Limites e casos extremos desde o início |
 | Ambiguidade | Para e pergunta quando a decisão tem alto impacto. Resolve sozinha o que é trivial |
 | Escolhas | Indica uma opção recomendada e o motivo decisivo, em vez de uma lista |
-| Tarefas com etapas | Uma etapa por vez, identificada como "Etapa 2 de 5", esperando confirmação |
+| Tarefas com etapas | Uma etapa por vez, identificada como "Passo 2 de 5", esperando confirmação |
 | Código | Código completo e funcional. A lógica é explicada fora do bloco de código |
-| Rigor | Questiona premissas. Não concorda por educação com uma ideia que tem falha |
+| Rigor | Questiona premissas. Aponta a falha antes de trabalhar sobre a ideia. Insistência sem argumento novo não muda a avaliação |
 
-Os textos da skill estão em inglês. O rótulo "Etapa 2 de 5" acima é a tradução do rótulo
+Os textos da skill estão em inglês. O rótulo "Passo 2 de 5" acima é a tradução do rótulo
 "Step 2 of 5".
 
 ## Instalação
@@ -49,8 +49,13 @@ Clone este repositório e copie as pastas das skills para o seu diretório de sk
 Code:
 
 ```bash
+git clone https://github.com/Salv4d/literal-mode.git
+cd literal-mode
+mkdir -p ~/.claude/skills
 cp -r skills/literal-mode skills/literal-mode-interview ~/.claude/skills/
 ```
+
+Para atualizar, rode `git pull` e o comando `cp` de novo.
 
 Para usar em um projeto só, copie as pastas para `.claude/skills/` dentro desse projeto.
 
@@ -86,15 +91,17 @@ quais regras são preferências pessoais, sem pesquisa que as sustente.
 
 ## Benchmark
 
-Com a skill, 28 de 28 verificações passaram. Sem ela, 18 de 28. Foi uma execução por
-configuração, portanto trate o resultado como uma primeira medição. Detalhes e limitações:
-[docs/benchmark.md](docs/benchmark.md) (em inglês).
+Versão 0.1.0 no `claude-fable-5-2`: 28 de 28 verificações passaram com a skill e 18 de 28 sem
+ela, com uma execução por configuração. Versão 0.3.0 no `claude-sonnet-5-5`: 87 de 96
+verificações passaram, contra 83 de 96 do texto 0.2.0, com três execuções por caso. Detalhes e
+limitações: [docs/benchmark.md](docs/benchmark.md) (em inglês).
 
 ## Limitações
 
-- As respostas com a skill foram mais longas em 5 dos 6 casos do benchmark. A regra de
-  concisão ainda não foi medida.
-- Testada com um único modelo (`claude-fable-5-2`) no Claude Code.
+- As respostas com a skill foram mais longas em 5 dos 6 casos do primeiro benchmark. A regra
+  de concisão ainda não foi medida.
+- Testada com dois modelos (`claude-fable-5-2` e `claude-sonnet-5-5`) no Claude Code, em
+  versões diferentes do texto.
 - A ordem "princípios antes de exemplos" é uma preferência. Algumas pessoas aprendem melhor
   começando pelo exemplo.
 

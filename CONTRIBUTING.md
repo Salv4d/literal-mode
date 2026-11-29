@@ -11,7 +11,10 @@
 4. **Keep everything a skill needs in its own `SKILL.md`.** Separate module files were not readable in headless
    runs.
 5. **A change to `README.md` also changes `README.pt-BR.md`, in the same commit.** The two files
-   carry the same content in two languages.
+   carry the same content in two languages. The same applies to the two files in
+   `docs/prompts/`.
+6. **State the wanted behaviour first.** Add an exclusion when the limit has to be explicit,
+   and give the reason.
 
 ## Check before opening a pull request
 
@@ -26,6 +29,13 @@ The second command fails when `docs/index.html` differs from `docs/page-template
 The first one checks the `SKILL.md` frontmatter, the reader-describing wording from rule 1, and that
 every test case has a prompt, an expected outcome and at least one assertion. Both commands
 run in CI.
+
+After a change to a rule, run the test cases of that skill. This calls a model and uses your
+account:
+
+```bash
+claude plugin eval skills/literal-mode --ablation none --runs 3 --no-publish
+```
 
 ## Test cases
 
