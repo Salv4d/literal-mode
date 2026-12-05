@@ -15,6 +15,9 @@
   literal meaning the first time it appears. The metaphor check accepts it in that case.
 - What software does is described with a literal verb ("assigns", not "lends"), in the first
   sentence as well.
+- New layout rules: a table for a comparison on three or more attributes, numbered lists for
+  ordered steps, bulleted lists for parallel items, short paragraphs for explanation. Without
+  them, models given the skill as a system prompt wrote only prose.
 - A new concept gets one analogy after the literal explanation, marked as a comparison and with
   the point where it stops holding. It never replaces the mechanism.
 - Interview defaults and both prompts match the new rules for missing information,

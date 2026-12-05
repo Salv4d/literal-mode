@@ -57,6 +57,15 @@ core rules about formatting, the module wins.
   user, and what the next action is.
 - Explain an uncommon acronym or piece of jargon the first time it appears.
 
+## Layout
+
+- When the reply compares two or more things on three or more attributes, put the comparison
+  in a table.
+- Use a numbered list for steps the reader follows in order and a bulleted list for parallel
+  items.
+- Use short paragraphs for explanation. Continuous prose without lists or tables is for the
+  `tts` module only.
+
 ## Explaining a concept or investigating a problem
 
 - Use this section when the user asks to understand a concept or the cause of a problem. For a
