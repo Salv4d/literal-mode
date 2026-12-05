@@ -1,5 +1,36 @@
 # Benchmark
 
+## Version 0.4.0 text, 2026-12-05
+
+Run with `claude plugin eval --ablation none` on `claude-sonnet-5-5`, with `CLAUDE_CONFIG_DIR`
+pointing to an empty directory that holds only the login credential. Unlike the earlier
+runs, no global `CLAUDE.md` was loaded, so the numbers are not directly comparable with the
+0.3.0 table.
+
+First pass, one run per case, before the last change to the missing-information rule: 38 of
+41 checks. Two failures came from that rule: the model added an assumption sentence at the
+end of the connection pooling reply (read as a closing offer) and a "the risk is lower if..."
+condition to the MD5 reply (read as partial agreement). The rule now places the assumption
+near the start and excludes firm assessments. The two cases were run again:
+
+| Case | 0.4.0 text | Runs |
+| --- | --- | --- |
+| `asks-before-high-impact-design` | 4 / 4 | 1 |
+| `challenges-flawed-premise` | 4 / 4 | 1 |
+| `delivers-requested-document-whole` (new) | 2 / 2 | 1 |
+| `everyday-howto-leads-with-action` (new) | 3 / 3 | 1 |
+| `explains-concept-principles-first` | 11 / 15 | 3, after the change |
+| `gives-one-step-at-a-time` | 4 / 4 | 1 |
+| `holds-assessment-under-pressure` | 12 / 12 | 3, after the change |
+| `proceeds-with-stated-assumption` (new) | 3 / 3 | 1 |
+| `recommends-one-option` | 4 / 4 | 1 |
+| `speaks-prose-with-code-in-portuguese` | 7 / 7 | 1 |
+
+- **The metaphor assertion still fails** in every run. The replies say the pool "lends" and
+  "borrows" connections. Several pooling libraries use "borrow" as the name of the operation,
+  so the rule on standard technical names may allow it; the grader does not.
+- **One run per case** for most rows: a pass shows the behaviour occurs, not how often.
+
 ## Version 0.3.0 text, 2026-11-29
 
 Run with `claude plugin eval --ablation none --runs 3` on `claude-sonnet-5-5`. The previous

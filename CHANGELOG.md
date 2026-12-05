@@ -9,6 +9,8 @@
   whole.
 - The principles-first order covers requests to understand something. A "how do I" request
   gets the actions first.
+- The assumption sentence goes near the start of the reply, and firm assessments get no
+  hypothetical exception. Benchmark in `docs/benchmark.md`.
 - New test cases `proceeds-with-stated-assumption`, `everyday-howto-leads-with-action` and
   `delivers-requested-document-whole`.
 
