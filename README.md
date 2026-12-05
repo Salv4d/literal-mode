@@ -115,6 +115,16 @@ For one project only, copy them to `.claude/skills/` inside that project.
 | `literal mode off` | Stops it |
 | `/literal-mode-interview <language>` | Nine questions, then a personal version of the skill |
 
+## Other assistants and the API
+
+| Where | How |
+| --- | --- |
+| Claude Code, or another tool that loads skills | Install the skill as above and turn it on with `/literal-mode` |
+| API, or an app with a long instructions field (projects, custom assistants) | Paste everything in [SKILL.md](skills/literal-mode/SKILL.md) below the second `---` line as the system prompt or instructions. To turn on a module, add the last line `The user invoked this skill as /literal-mode tts.` (or `aside`, or `all`) |
+| An app with a short instructions field | The skill text has about 8,800 characters. Use the interview below to write a shorter version within the field's limit |
+
+In a test with Sonnet 5.5, the skill text as a system prompt followed the rules as often as the skill did.
+
 ## Personalize it
 
 `/literal-mode-interview português` interviews you in the language you name and writes a
