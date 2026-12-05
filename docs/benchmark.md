@@ -40,6 +40,17 @@ near the start and excludes firm assessments. The two cases were run again:
   the reply's own, so this failure is correct. "Borrowed" came with its literal meaning.
   The grader still reports only its votes, not the word it objected to.
 
+Interview skill, 0.4.0 text, three runs per case, Haiku as grader:
+
+| Case | 0.4.0 text |
+| --- | --- |
+| `asks-language-when-missing` | 4 / 6 |
+| `keeps-personal-information-out` | 12 / 12 |
+| `opens-in-named-language` | 12 / 12 |
+
+In two runs of `asks-language-when-missing` the reply asked one of the format questions before
+the language.
+
 ## Version 0.3.0 text, 2026-11-29
 
 Run with `claude plugin eval --ablation none --runs 3` on `claude-sonnet-5-5`. The previous
