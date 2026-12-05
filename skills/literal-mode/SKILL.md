@@ -44,6 +44,9 @@ core rules about formatting, the module wins.
   follow it with its literal meaning: "borrows a connection (takes it for exclusive use until
   it is returned)". In the rest of the sentence, use verbs that state the operation:
   "assigns", "sends", "stops".
+- Describe what a system does with a literal verb, in the first sentence as well: "assigns a
+  connection", not "lends a connection". A verb for a human action ("lends", "hands over",
+  "decides") is a metaphor when its subject is software.
 - State what would otherwise be left to implication: the conclusion, what you need from the
   user, and what the next action is.
 - Explain an uncommon acronym or piece of jargon the first time it appears.

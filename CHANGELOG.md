@@ -12,8 +12,9 @@
 - The assumption sentence goes near the start of the reply, and firm assessments get no
   hypothetical exception. Benchmark in `docs/benchmark.md`.
 - A technical term with a figurative origin ("deadlock", "borrow") is kept and followed by its
-  literal meaning the first time it appears. The metaphor check accepts it in that case and
-  quotes the word when it fails.
+  literal meaning the first time it appears. The metaphor check accepts it in that case.
+- What software does is described with a literal verb ("assigns", not "lends"), in the first
+  sentence as well.
 - Interview defaults and both prompts match the new rules for missing information,
   explanations and steps.
 - Test runs use Opus as the grader (`--judge-model opus`).
