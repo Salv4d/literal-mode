@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The response contains no metaphor, idiom or simile. Standard technical terms such as "pool" do not count. A figurative word that is the name of an API operation, such as "borrow", does not count when the response states its literal meaning the first time it appears.
+The response contains no metaphor, idiom or simile of its own. A technical term with a figurative origin, such as "pool", "leak" or "borrow", is allowed: it is the name of the thing. Such a term fails only when the response does not state its literal meaning the first time it appears. When this check fails, quote the word and the sentence it is in.
