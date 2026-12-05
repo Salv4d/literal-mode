@@ -43,8 +43,9 @@ repository.
 
 ## Examples
 
-Sonnet 5.5, same question with and without the skill. The questions were asked in Portuguese;
-the quotes are translated.
+The same question with and without the skill: excerpts from Sonnet 5.5 in Claude Code, then a
+comparison with three other models. The questions were asked in Portuguese; the quotes are
+translated.
 
 ### A decision instead of "it depends"
 
@@ -65,6 +66,18 @@ With the skill (211 words: decision, reasons, assumption, the fact that changes 
 > [...]
 > **The fact that changes the choice:** if the manufacturer stopped sending security updates,
 > replace it.
+
+Other models through OpenRouter, one reply each, with the skill text as the system prompt
+(first sentence of each reply):
+
+| Model | Without the skill | With the skill |
+| --- | --- | --- |
+| GPT (`gpt-chat-latest`) | "A 4-year-old phone does not necessarily need to be replaced." | "Keep it for now." |
+| DeepSeek V4.1 Flash | "Short answer: at 4 years, you cannot decide by age alone." | "Keep the phone and do the low-cost repairs first." |
+| Grok 4.7 | "It depends on what is causing the slowness." | "Neither option is clearly better just because the phone is 4 years old and slow." |
+
+Grok with the skill did not decide: it named the deciding facts and asked for the model and
+the battery capacity.
 
 ### Literal wording instead of an analogy
 
@@ -88,6 +101,14 @@ limits:
 
 The reply with the skill is longer here because it adds the limits (swap, cache, "128 GB of
 memory" on a phone meaning storage).
+
+Other models through OpenRouter, one reply each, with the skill text as the system prompt:
+
+| Model | Without the skill | With the skill |
+| --- | --- | --- |
+| GPT (`gpt-chat-latest`) | Analogy: desk and filing cabinet | No analogy. The same unsaved-document example as Sonnet |
+| DeepSeek V4.1 Flash | Analogy: desk and cabinet | No analogy. Explains through access time and cost per gigabyte |
+| Grok 4.7 | Analogy: desk and cabinet | No analogy, but 597 words with details nobody asked for (DRAM refresh, NVDIMM) |
 
 ## Install
 

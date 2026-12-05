@@ -48,7 +48,8 @@ Os textos da skill estão em inglês. O rótulo "Passo 2 de 5" acima é a tradu�
 
 ## Exemplos
 
-Sonnet 5.5, a mesma pergunta com e sem a skill.
+A mesma pergunta com e sem a skill: trechos do Sonnet 5.5 no Claude Code e, depois, a
+comparação com outros três modelos.
 
 ### Uma decisão em vez de "depende"
 
@@ -70,6 +71,18 @@ Com a skill (211 palavras: decisão, motivos, suposição e o fato que muda a de
 > [...]
 > **O fato que muda a escolha:** se o fabricante parou de enviar atualizações de segurança,
 > troque.
+
+Outros modelos pelo OpenRouter, uma resposta cada, com o texto da skill como prompt de
+sistema (primeira frase de cada resposta):
+
+| Modelo | Sem a skill | Com a skill |
+| --- | --- | --- |
+| GPT (`gpt-chat-latest`) | "Um celular com 4 anos de uso não precisa necessariamente ser trocado." | "Continue com ele por enquanto." |
+| DeepSeek V4.1 Flash | "Resposta curta: com 4 anos, não dá para decidir só pela idade." | "Continue com o celular e faça primeiro os reparos de custo baixo." |
+| Grok 4.7 | "Depende do que está causando a lentidão." | "Nenhuma das duas opções é claramente superior só porque o aparelho tem 4 anos e está lento." |
+
+O Grok com a skill não decidiu: disse quais fatos decidem e pediu o modelo e a capacidade da
+bateria.
 
 ### Linguagem literal em vez de analogia
 
@@ -94,6 +107,15 @@ limites:
 
 Aqui a resposta com a skill é mais longa porque acrescenta os limites (swap, cache, "128 GB
 de memória" num celular querendo dizer armazenamento).
+
+Outros modelos pelo OpenRouter, uma resposta cada, com o texto da skill como prompt de
+sistema:
+
+| Modelo | Sem a skill | Com a skill |
+| --- | --- | --- |
+| GPT (`gpt-chat-latest`) | Analogia: mesa de trabalho e armário de arquivos | Sem analogia. O mesmo exemplo do documento não salvo que o Sonnet deu |
+| DeepSeek V4.1 Flash | Analogia: mesa de trabalho e armário | Sem analogia. Explica pelo tempo de acesso e pelo custo por gigabyte |
+| Grok 4.7 | Analogia: mesa de trabalho e armário | Sem analogia, mas com 597 palavras e detalhes que ninguém pediu (refresh da DRAM, NVDIMM) |
 
 ## Instalação
 
