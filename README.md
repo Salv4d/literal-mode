@@ -41,10 +41,14 @@ repository.
 | Code | Complete, working code. Logic explained outside the code block |
 | Rigor | Questions premises. States a flaw before working on the idea. Insistence without a new argument does not change the assessment |
 
-## Example
+## Examples
 
-Sonnet 5.5, same question, translated from Portuguese: "My phone is 4 years old and slow.
-Should I replace it or keep it?"
+Sonnet 5.5, same question with and without the skill. The questions were asked in Portuguese;
+the quotes are translated.
+
+### A decision instead of "it depends"
+
+"My phone is 4 years old and slow. Should I replace it or keep it?"
 
 Without the skill (303 words, headings, seven tips, a summary and an offer):
 
@@ -61,6 +65,29 @@ With the skill (211 words: decision, reasons, assumption, the fact that changes 
 > [...]
 > **The fact that changes the choice:** if the manufacturer stopped sending security updates,
 > replace it.
+
+### Literal wording instead of an analogy
+
+"What is the difference between RAM and storage?"
+
+Without the skill (237 words), the explanation rests on an analogy:
+
+> Think of an office:
+> - **Storage** is the **filing cabinet/drawer**, where all the documents are kept.
+> - **RAM** is the **desk**, where you put only what you are using now.
+
+With the skill (342 words), the same idea is stated literally, with a concrete case and the
+limits:
+
+> RAM holds the data the processor is using now and loses everything when the computer shuts
+> down. Storage (SSD or HD) keeps data permanently, even without power, but is much slower.
+> [...]
+> **Example:** you open a document in a text editor. The file is copied from the SSD to RAM.
+> You edit the text, and the changes exist only in RAM. If the power goes out before you save,
+> the changes are lost.
+
+The reply with the skill is longer here because it adds the limits (swap, cache, "128 GB of
+memory" on a phone meaning storage).
 
 ## Install
 
@@ -109,7 +136,7 @@ personal preferences with no research behind them.
 
 - The "concise" rule is not measured.
 - Tested mainly with `claude-sonnet-5-5` in Claude Code.
-- Replies sometimes end by asking for a detail, as in the example above ("tell me the make
+- Replies sometimes end by asking for a detail ("tell me the make
   and model").
 - The order "principles before examples" is a preference. Some readers learn better from the
   example first.

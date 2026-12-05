@@ -46,9 +46,13 @@ repositório inteiro.
 Os textos da skill estão em inglês. O rótulo "Passo 2 de 5" acima é a tradução do rótulo
 "Step 2 of 5".
 
-## Exemplo
+## Exemplos
 
-Sonnet 5.5, mesma pergunta: "Meu celular tem 4 anos e está lento. Troco ou continuo com ele?"
+Sonnet 5.5, a mesma pergunta com e sem a skill.
+
+### Uma decisão em vez de "depende"
+
+"Meu celular tem 4 anos e está lento. Troco ou continuo com ele?"
 
 Sem a skill (303 palavras, com títulos, sete dicas, um resumo e uma oferta):
 
@@ -66,6 +70,30 @@ Com a skill (211 palavras: decisão, motivos, suposição e o fato que muda a de
 > [...]
 > **O fato que muda a escolha:** se o fabricante parou de enviar atualizações de segurança,
 > troque.
+
+### Linguagem literal em vez de analogia
+
+"Qual a diferença entre memória RAM e armazenamento?"
+
+Sem a skill (237 palavras), a explicação se apoia numa analogia:
+
+> Pense num escritório:
+> - O **armazenamento** é o **arquivo/gaveta**, onde ficam guardados todos os documentos.
+> - A **RAM** é a **mesa de trabalho**, onde você coloca só o que está usando agora.
+
+Com a skill (342 palavras), a mesma ideia é dita de forma literal, com um caso concreto e os
+limites:
+
+> A memória RAM guarda os dados que o processador está usando agora e perde tudo quando o
+> computador desliga. O armazenamento (SSD ou HD) guarda os dados de forma permanente, mesmo
+> sem energia, mas é muito mais lento.
+> [...]
+> **Exemplo:** você abre um documento no editor de texto. O arquivo é copiado do SSD para a
+> RAM. Você edita o texto, e as alterações ficam só na RAM. Se a energia cair antes de você
+> salvar, as alterações se perdem.
+
+Aqui a resposta com a skill é mais longa porque acrescenta os limites (swap, cache, "128 GB
+de memória" num celular querendo dizer armazenamento).
 
 ## Instalação
 
@@ -117,7 +145,7 @@ quais regras são preferências pessoais, sem pesquisa que as sustente.
 
 - A regra de concisão não é medida.
 - Testada principalmente com o `claude-sonnet-5-5`, no Claude Code.
-- Às vezes a resposta termina pedindo um dado, como no exemplo acima ("me diga a marca e o
+- Às vezes a resposta termina pedindo um dado ("me diga a marca e o
   modelo").
 - A ordem "princípios antes de exemplos" é uma preferência. Algumas pessoas aprendem melhor
   começando pelo exemplo.
