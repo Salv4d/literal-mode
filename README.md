@@ -33,7 +33,7 @@ repository.
 | Area | Rule |
 | --- | --- |
 | Opening | The answer is in the first sentence. No greeting, recap or closing offer |
-| Wording | Literal language. No metaphors, idioms, irony or subtext. A technical term with a figurative origin ("deadlock") stays, followed by its literal meaning the first time it appears. What software does is described with a literal verb ("assigns", not "lends"). An analogy comes only after the literal explanation, marked as a comparison and with the point where it stops holding |
+| Wording | Literal language. No metaphors, idioms, irony or subtext. A technical term with a figurative origin ("deadlock") stays, followed by its literal meaning the first time it appears. What software does is described with a literal verb ("assigns", not "lends"). A new concept gets one analogy after the literal explanation, marked as a comparison and with the point where it stops holding |
 | Explanations | After the answer: principles, model, architecture, example. Limits and edge cases up front. A "how do I" request gets the actions first |
 | Missing information | With a reasonable default, proceeds and states the assumption near the start. Stops and asks only on a structural or costly-to-reverse decision, with at most two questions. Decides trivial things alone |
 | Choices | Names one recommended option and the deciding reason, not a list |
@@ -92,27 +92,22 @@ Without the skill (237 words), the explanation rests on an analogy:
 The analogy leaves out the main difference: papers on a desk do not disappear when you go
 home, and the contents of RAM do when the power goes off.
 
-With the skill (506 words), the mechanism comes first, then the analogy, marked as a
+With the skill (556 words), the mechanism comes first, then the analogy, marked as a
 comparison and with the point where it fails:
 
-> RAM holds the data the processor is using now and loses everything when the power is
-> turned off. Storage (SSD or HD) keeps data permanently, without power, but is much slower.
+> RAM holds the data the processor is using at the moment and loses all of it when the
+> computer is turned off. Storage (SSD or HD) keeps data permanently, but is much slower.
 > [...]
-> **Comparison**
-> RAM works like a desk and storage like a filing cabinet: you take what you will use out of
-> the drawer and put it on the desk, where access is fast. The comparison stops holding at one
-> point: everything on the desk is erased when the power is turned off, which does not happen
-> with a real desk.
+> A comparison: RAM works like a desk and storage like a filing cabinet. You only work with
+> what is on the desk, and the cabinet keeps everything that is not in use. The comparison
+> stops holding at one point: everything on the desk is lost when the power is turned off.
 
 The reply with the skill is longer: it adds access times, swap and the limits of each part.
 
-Other models through OpenRouter, one reply each, with the skill text as the system prompt:
-
-| Model | Without the skill | With the skill |
-| --- | --- | --- |
-| GPT (`gpt-chat-latest`) | Desk and filing cabinet analogy | Mechanism, no analogy |
-| DeepSeek V4.1 Flash | Desk and cabinet analogy | Mechanism, no analogy (written in European Portuguese) |
-| Grok 4.7 | Desk and cabinet analogy | Mechanism, no analogy |
+DeepSeek V4.1 Flash through OpenRouter, with the skill text as the system prompt, did the
+same: mechanism first, then "a comparison: RAM works like the desk where you work and storage
+like the cabinet where the files are kept, except that the desk is emptied every time the
+computer shuts down".
 
 ## Install
 

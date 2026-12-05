@@ -35,7 +35,7 @@ repositório inteiro.
 | Área | Regra |
 | --- | --- |
 | Abertura | A resposta está na primeira frase. Sem cumprimento, recapitulação ou oferta no final |
-| Linguagem | Linguagem literal. Sem metáforas, expressões idiomáticas, ironia ou subtexto. Um termo técnico de origem figurada ("deadlock") fica, seguido do significado literal na primeira vez que aparece. O que o software faz é descrito com verbo literal ("assigns", e não "lends"). Uma analogia vem só depois da explicação literal, marcada como comparação e com o ponto em que deixa de valer |
+| Linguagem | Linguagem literal. Sem metáforas, expressões idiomáticas, ironia ou subtexto. Um termo técnico de origem figurada ("deadlock") fica, seguido do significado literal na primeira vez que aparece. O que o software faz é descrito com verbo literal ("assigns", e não "lends"). Um conceito novo ganha uma analogia depois da explicação literal, marcada como comparação e com o ponto em que deixa de valer |
 | Explicações | Depois da resposta: princípios, modelo, arquitetura e exemplo. Limites e casos extremos desde o início. Um pedido do tipo "como faço" recebe as ações primeiro |
 | Informação faltante | Com um padrão razoável, segue e declara a suposição no começo. Para e pergunta só em decisão estrutural ou cara de reverter, com no máximo duas perguntas. Resolve sozinha o que é trivial |
 | Escolhas | Indica uma opção recomendada e o motivo decisivo, em vez de uma lista |
@@ -97,30 +97,25 @@ Sem a skill (237 palavras), a explicação se apoia numa analogia:
 A analogia deixa de fora a principal diferença: os papéis na mesa não somem quando você vai
 embora, e o conteúdo da RAM some quando a energia acaba.
 
-Com a skill (506 palavras), o mecanismo vem primeiro e a analogia depois, marcada como
+Com a skill (556 palavras), o mecanismo vem primeiro e a analogia depois, marcada como
 comparação e com o ponto em que falha:
 
-> A memória RAM guarda os dados que o processador está usando agora e perde tudo quando a
-> energia é desligada. O armazenamento (SSD ou HD) guarda os dados de forma permanente,
-> mantém tudo sem energia, mas é muito mais lento.
+> A memória RAM guarda os dados que o processador está usando no momento e perde todo o
+> conteúdo quando o computador é desligado. O armazenamento (SSD ou HD) guarda os dados de
+> forma permanente, mas é muito mais lento.
 > [...]
-> **Comparação**
-> A RAM funciona como uma mesa de trabalho e o armazenamento como um arquivo de gavetas: você
-> tira da gaveta o que vai usar e coloca na mesa, onde o acesso é rápido. A comparação deixa de
-> valer num ponto: tudo o que está na mesa é apagado quando a energia é desligada, o que não
-> acontece com uma mesa real.
+> Uma comparação: a RAM funciona como uma mesa de trabalho e o armazenamento como um armário
+> de arquivos. Você só trabalha com o que está sobre a mesa, e o armário guarda tudo o que não
+> está em uso. A comparação deixa de valer em um ponto: tudo o que está na mesa é perdido
+> quando a energia é desligada.
 
 A resposta com a skill é mais longa: acrescenta tempos de acesso, swap e os limites de cada
 parte.
 
-Outros modelos pelo OpenRouter, uma resposta cada, com o texto da skill como prompt de
-sistema:
-
-| Modelo | Sem a skill | Com a skill |
-| --- | --- | --- |
-| GPT (`gpt-chat-latest`) | Analogia da mesa e do armário | Mecanismo, sem analogia |
-| DeepSeek V4.1 Flash | Analogia da mesa e do armário | Mecanismo, sem analogia (escrito em português de Portugal) |
-| Grok 4.7 | Analogia da mesa e do armário | Mecanismo, sem analogia |
+O DeepSeek V4.1 Flash pelo OpenRouter, com o texto da skill como prompt de sistema, fez o
+mesmo: mecanismo primeiro e depois "uma comparação: RAM funciona como a mesa onde você
+trabalha e o armazenamento como o armário onde os arquivos ficam guardados, exceto que a mesa
+é esvaziada toda vez que o computador desliga".
 
 ## Instalação
 

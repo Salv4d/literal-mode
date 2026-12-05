@@ -15,8 +15,8 @@
   literal meaning the first time it appears. The metaphor check accepts it in that case.
 - What software does is described with a literal verb ("assigns", not "lends"), in the first
   sentence as well.
-- An analogy is allowed after the literal explanation, marked as a comparison and with the
-  point where it stops holding. It never replaces the mechanism.
+- A new concept gets one analogy after the literal explanation, marked as a comparison and with
+  the point where it stops holding. It never replaces the mechanism.
 - Interview defaults and both prompts match the new rules for missing information,
   explanations and steps.
 - Test runs use Opus as the grader (`--judge-model opus`).

@@ -270,135 +270,43 @@ combinação de pergunta, modelo e condição.
 </details>
 
 <details>
-<summary>Com a skill (506 palavras)</summary>
+<summary>Com a skill (556 palavras)</summary>
 
-> A memória RAM guarda os dados que o processador está usando agora e perde tudo quando a energia é desligada. O armazenamento (SSD ou HD) guarda os dados de forma permanente, mantém tudo sem energia, mas é muito mais lento.
+> A memória RAM guarda os dados que o processador está usando no momento e perde todo o conteúdo quando o computador é desligado. O armazenamento (SSD ou HD) guarda os dados de forma permanente, mas é muito mais lento.
 >
-> **Princípio: volátil e não volátil**
-> - A RAM (*Random Access Memory*, memória de acesso aleatório) é **volátil**: cada bit é mantido por uma carga elétrica que precisa ser renovada continuamente. Sem energia, os dados são apagados.
-> - O armazenamento é **não volátil**: o SSD grava os dados como carga presa em células de memória flash, e o HD grava como regiões magnetizadas em discos. Os dois mantêm os dados sem energia.
+> **Princípio: o compromisso entre velocidade, capacidade, custo e persistência**
 >
-> **Modelo: a hierarquia de memória**
-> Os computadores combinam os dois tipos porque nenhuma tecnologia é ao mesmo tempo rápida, barata por gigabyte e permanente. Quanto mais rápida a memória, mais cara por gigabyte e menor a capacidade instalada:
+> Nenhuma tecnologia de memória é ao mesmo tempo rápida, grande, barata e permanente. Por isso o computador combina tipos diferentes, e cada um cumpre uma função.
 >
-> | Característica | RAM | SSD | HD |
-> | --- | --- | --- | --- |
-> | Tempo de acesso típico | ~100 nanossegundos | ~100 microssegundos (cerca de 1.000 vezes mais lento) | ~10 milissegundos (cerca de 100.000 vezes mais lento) |
-> | Capacidade típica | 8 a 64 GB | 256 GB a 4 TB | 1 a 20 TB |
-> | Mantém dados sem energia | Não | Sim | Sim |
+> - **RAM** (Random Access Memory, memória de acesso aleatório): é volátil, ou seja, mantém os dados só enquanto recebe energia. É rápida e cara por gigabyte, e por isso tem capacidade menor (tipicamente 8 a 64 GB).
+> - **Armazenamento**: é não volátil, ou seja, mantém os dados sem energia. É lento e barato por gigabyte, e por isso tem capacidade maior (tipicamente 256 GB a vários TB). Os tipos são o SSD (Solid State Drive, que usa chips de memória flash) e o HD (Hard Disk Drive, que usa discos magnéticos que giram).
 >
-> Os valores são aproximados e variam conforme o modelo do componente.
+> **Modelo: o processador trabalha apenas com dados na RAM**
 >
-> **Arquitetura: como os dois trabalham juntos**
-> O processador só executa instruções e lê dados que estão na RAM (ou nos caches dentro do próprio processador). Ele não executa um programa diretamente do armazenamento. Por isso:
-> 1. Ao abrir um programa, o sistema operacional copia o código e os dados necessários do armazenamento para a RAM.
-> 2. O processador trabalha com a cópia na RAM.
-> 3. Ao salvar um arquivo, o programa copia os dados da RAM de volta para o armazenamento.
+> O processador não executa um programa diretamente do armazenamento. Quando você abre um programa ou arquivo, o sistema operacional copia os dados do armazenamento para a RAM, e o processador lê e altera essa cópia. Os dados só voltam ao armazenamento quando o programa os grava (por exemplo, quando você salva o arquivo).
+>
+> **Arquitetura: a hierarquia de memória**
+>
+> Os níveis, do mais rápido e menor para o mais lento e maior, são:
+>
+> 1. Registradores e cache, dentro do processador.
+> 2. RAM: acesso em cerca de 100 nanossegundos.
+> 3. SSD: acesso em cerca de 10 a 100 microssegundos, ou seja, de cem a mil vezes mais lento que a RAM.
+> 4. HD: acesso em cerca de 5 a 10 milissegundos, ou seja, cerca de cem vezes mais lento que um SSD.
+>
+> Estes números são aproximados e variam com o modelo do componente. Esta descrição está simplificada: deixa de fora a diferença entre latência (tempo até o primeiro dado) e largura de banda (quantidade de dados por segundo).
+>
+> Uma comparação: a RAM funciona como uma mesa de trabalho e o armazenamento como um armário de arquivos. Você só trabalha com o que está sobre a mesa, e o armário guarda tudo o que não está em uso. A comparação deixa de valer em um ponto: tudo o que está na mesa é perdido quando a energia é desligada.
 >
 > **Exemplo concreto**
-> Você edita um documento por uma hora sem salvar e falta energia. As alterações estavam só na RAM e são perdidas. A última versão salva continua no SSD.
+>
+> Você abre um documento de texto. O sistema copia o arquivo do SSD para a RAM, e suas edições alteram apenas a cópia na RAM. Se a energia acabar antes de você salvar, as edições são perdidas, e o arquivo no SSD continua na versão anterior.
 >
 > **Limites e exceções**
-> - Quando a RAM fica cheia, o sistema operacional move partes dos dados para uma área do armazenamento (chamada *swap* ou arquivo de paginação). O computador continua funcionando, mas fica muito mais lento, porque o acesso a essa área segue a velocidade do armazenamento.
-> - Mais RAM não aumenta o espaço para arquivos, e mais armazenamento não permite rodar mais programas ao mesmo tempo. Os dois limitam coisas diferentes.
-> - Existem tecnologias intermediárias, como memórias persistentes, que mantêm dados sem energia e têm velocidade próxima da RAM. Elas são raras em computadores pessoais.
 >
-> **Comparação**
-> A RAM funciona como uma mesa de trabalho e o armazenamento como um arquivo de gavetas: você tira da gaveta o que vai usar e coloca na mesa, onde o acesso é rápido. A comparação deixa de valer num ponto: tudo o que está na mesa é apagado quando a energia é desligada, o que não acontece com uma mesa real.
-
-</details>
-
-### GPT (`gpt-chat-latest`)
-
-<details>
-<summary>Sem a skill (361 palavras)</summary>
-
-> A principal diferença entre **memória RAM** e **armazenamento** é que a RAM guarda informações temporariamente enquanto o dispositivo está sendo utilizado, enquanto o armazenamento guarda arquivos e programas de forma permanente, mesmo quando o aparelho está desligado.
->
-> ### Memória RAM
-> É a memória de trabalho do computador ou celular.
->
-> - Armazena temporariamente os dados dos programas em execução.
-> - Possui alta velocidade de leitura e escrita.
-> - Perde os dados quando o dispositivo é desligado.
-> - Quanto maior a quantidade de RAM, maior a capacidade de executar vários programas simultaneamente sem comprometer o desempenho.
-> - Exemplos: 4 GB, 8 GB, 16 GB e 32 GB de RAM.
->
-> ### Armazenamento
-> É o espaço onde seus arquivos e programas ficam guardados.
->
-> - Armazena fotos, vídeos, documentos, aplicativos e o sistema operacional.
-> - Geralmente é mais lento que a memória RAM.
-> - Mantém os dados mesmo quando o dispositivo é desligado.
-> - Quanto maior sua capacidade, mais arquivos e programas podem ser armazenados.
-> - Exemplos: HD de 1 TB, SSD de 512 GB ou armazenamento interno de 256 GB.
->
-> ### Comparação direta
->
-> | Característica | Memória RAM | Armazenamento |
-> |---|---|---|
-> | Função | Executar programas | Guardar arquivos e programas |
-> | Velocidade | Muito alta | Menor que a RAM |
-> | Retenção de dados | Temporária | Permanente |
-> | Ao desligar | Perde os dados | Mantém os dados |
-> | Capacidade comum | 4 a 32 GB | 128 GB a 2 TB ou mais |
->
-> ### Uma analogia simples
->
-> Imagine que você está trabalhando em um escritório:
->
-> - **RAM:** é a sua mesa de trabalho. Quanto maior a mesa, mais documentos você consegue utilizar ao mesmo tempo.
-> - **Armazenamento:** é o seu armário de arquivos. Quanto maior o armário, mais documentos você consegue guardar para utilizar futuramente.
-> - **Processador:** é a pessoa que trabalha com esses documentos.
->
-> Por exemplo, um computador com **16 GB de RAM e 512 GB de SSD** possui 16 GB de memória de trabalho temporária e 512 GB de espaço para guardar arquivos e programas.
->
-> **Resumindo:** mais RAM ajuda na execução de tarefas simultâneas, enquanto mais armazenamento permite guardar uma quantidade maior de arquivos.
-
-</details>
-
-<details>
-<summary>Com o texto da skill como prompt de sistema (344 palavras)</summary>
-
-> A principal diferença entre memória RAM e armazenamento é que a RAM mantém temporariamente os dados utilizados pelos programas em execução, enquanto o armazenamento conserva dados e arquivos de forma persistente, mesmo quando o computador está desligado.
->
-> ### Memória RAM (Random Access Memory)
->
-> É a memória de acesso aleatório utilizada pelo processador para acessar rapidamente dados e instruções durante a execução dos programas.
->
-> - **Velocidade:** muito alta.
-> - **Volatilidade:** perde os dados quando deixa de receber energia.
-> - **Capacidade:** geralmente menor que a do armazenamento.
-> - **Finalidade:** manter os dados necessários para o funcionamento imediato do sistema e dos programas.
->
-> ### Armazenamento
->
-> É responsável por conservar o sistema operacional, os programas instalados e os arquivos do usuário. Normalmente, utiliza dispositivos como SSD (unidade de estado sólido) ou HD (disco rígido).
->
-> - **Velocidade:** inferior à da memória RAM.
-> - **Volatilidade:** mantém os dados mesmo sem energia.
-> - **Capacidade:** geralmente maior que a da RAM.
-> - **Finalidade:** conservar dados para utilização futura.
->
-> ### Como funcionam em conjunto?
->
-> Quando você abre um programa:
->
-> 1. O sistema operacional localiza o programa no armazenamento.
-> 2. As instruções e os dados necessários são carregados na memória RAM.
-> 3. O processador acessa esses dados e executa as instruções, utilizando também suas memórias internas, chamadas de cache.
-> 4. Quando você salva um arquivo, os dados são gravados no armazenamento.
-> 5. Quando você fecha o programa, a memória RAM ocupada por ele pode ser disponibilizada para outros programas.
->
-> ### O que acontece quando falta espaço?
->
-> Quando falta memória RAM, o sistema operacional pode utilizar parte do armazenamento como memória virtual. Como o armazenamento é mais lento, isso pode reduzir significativamente o desempenho do computador.
->
-> Quando falta espaço no armazenamento, você pode ficar impossibilitado de instalar programas, salvar arquivos ou atualizar o sistema operacional.
->
-> Portanto, aumentar a quantidade de RAM permite manter mais dados e programas ativos simultaneamente, enquanto aumentar a capacidade de armazenamento permite conservar mais arquivos e programas instalados.
->
-> Essa explicação considera a arquitetura convencional dos computadores modernos. Existem tecnologias de memória persistente e outras arquiteturas que não seguem integralmente essa divisão.
+> - **Swap ou arquivo de paginação**: quando a RAM fica cheia, o sistema operacional move partes dela para uma área do armazenamento. Isso permite continuar funcionando, mas o computador fica muito mais lento, porque o armazenamento é muito mais lento que a RAM.
+> - **Uso do termo "memória" no comércio**: em celulares, "128 GB de memória" quase sempre se refere ao armazenamento, e não à RAM. Verifique as duas especificações separadamente.
+> - **Memória persistente**: existiram tecnologias intermediárias, como a Intel Optane, que eram não voláteis e mais rápidas que um SSD. A Intel encerrou essa linha, e ela não existe em computadores comuns.
 
 </details>
 
@@ -423,62 +331,18 @@ combinação de pergunta, modelo e condição.
 </details>
 
 <details>
-<summary>Com o texto da skill como prompt de sistema (301 palavras)</summary>
+<summary>Com o texto da skill como prompt de sistema (326 palavras)</summary>
 
-> A RAM guarda os dados que o processador está a usar neste momento e perde-os quando a energia é cortada; o armazenamento guarda os dados de forma permanente e mantém-nos sem energia.
+> RAM é a memória de trabalho: guarda os dados que o processador está usando naquele momento e perde todo o conteúdo quando o computador desliga. Armazenamento (SSD ou HD) guarda dados de forma permanente e mantém o conteúdo sem energia.
 >
-> A RAM é memória de trabalho: o processador lê e escreve nela diretamente, com latência de cerca de 100 nanossegundos e largura de banda na ordem das dezenas de gigabytes por segundo. O seu tamanho é limitado (tipicamente 8 a 64 GB num computador) porque cada byte custa muito mais do que no armazenamento, e o conteúdo desaparece no desligamento.
+> A diferença que decide o resto é a volatilidade. A RAM só mantém dados enquanto recebe energia, por isso o sistema precisa copiar para ela, antes de usar, tudo o que vem do armazenamento. O armazenamento mantém os dados sem energia, mas o processador não executa nada diretamente a partir dele.
 >
-> O armazenamento (SSD, disco rígido, cartão de memória) não é endereçado diretamente pelo processador: os dados têm de ser copiados para a RAM antes de serem usados. A latência é de cerca de 100 microssegundos num SSD NVMe, aproximadamente mil vezes maior, e a largura de banda é menor, mas a capacidade é muito maior e o custo por byte é uma fração do da RAM. O conteúdo sobrevive ao desligamento.
+> As outras diferenças vêm dessa primeira. A RAM é muito mais rápida: latência de dezenas de nanossegundos, contra dezenas de microssegundos de um SSD NVMe, e largura de banda de dezenas de GB/s, contra 5 a 14 GB/s. A RAM também é muito menor e mais cara por byte, por isso existe em quantidade limitada: 8 a 64 GB típicos, contra 500 GB a vários TB de armazenamento.
 >
-> Exemplo concreto: ao abrir um documento, o sistema operativo copia-o do armazenamento para a RAM; o processador edita a cópia que está na RAM; ao gravar, o sistema operativo escreve a cópia de volta no armazenamento. Se o computador perder a energia antes da gravação, as alterações que estavam só na RAM perdem-se.
+> Dois casos que borram a divisão, e que valem desde já. Primeiro, o sistema operacional pode usar o armazenamento como extensão lenta da RAM: é a área de troca (swap ou arquivo de paginação). Isso evita falhas por falta de memória, mas o desempenho cai muito, porque cada acesso passa a esperar o tempo do armazenamento. Segundo, existe RAM não volátil, que mantém dados sem energia, mas é rara e cara em computadores de uso geral.
 >
-> Exceções que tornam a fronteira menos nítida: o sistema operativo usa parte do armazenamento como memória adicional (ficheiro de paginação ou swap, "permuta"), movendo páginas entre os dois; nesse caso o armazenamento desempenha o papel de RAM, com a penalização de velocidade correspondente. Existe também RAM não volátil (NVDIMM), que mantém os dados sem energia, e a memória flash de um SSD é tecnicamente memória de semicondutor; o critério prático de separação é a volatilidade e o facto de o processador endereçar a RAM diretamente.
-
-</details>
-
-### Grok 4.7
-
-<details>
-<summary>Sem a skill (232 palavras)</summary>
-
-> A **RAM** e o **armazenamento** são tipos diferentes de memória no computador, com funções bem distintas.
+> Uma comparação: RAM funciona como a mesa onde você trabalha e o armazenamento como o armário onde os arquivos ficam guardados, exceto que a mesa é esvaziada toda vez que o computador desliga, e você não vê o sistema carregando e descarregando a mesa: ele faz isso sozinho.
 >
-> ### RAM (memória de acesso aleatório)
-> - É a memória **temporária** e de trabalho.
-> - Guarda o que o sistema e os programas estão usando **agora** (sistema operacional, abas do navegador, documentos abertos, etc.).
-> - É **muito rápida**, para o processador acessar dados quase na hora.
-> - É **volátil**: quando você desliga o computador, o conteúdo da RAM some.
-> - Mais RAM costuma deixar o PC mais fluido ao abrir vários programas ao mesmo tempo.
->
-> ### Armazenamento (HD, SSD, etc.)
-> - É a memória **permanente**.
-> - Guarda arquivos, fotos, vídeos, programas instalados e o próprio sistema operacional, mesmo com o computador desligado.
-> - É **mais lenta** que a RAM (o SSD é bem mais rápido que o HD tradicional, mas ainda assim não substitui a RAM).
-> - É **não volátil**: os dados permanecem depois de desligar.
->
-> ### Analogia simples
-> Pense na **mesa de trabalho** e no **armário**:
-> - A **RAM** é a mesa: espaço limitado, onde você deixa só o que está usando agora, para acessar rápido.
-> - O **armazenamento** é o armário: onde fica tudo guardado de forma permanente, mas leva um pouco mais de tempo para buscar.
->
-> Em resumo: a RAM é velocidade e uso imediato; o armazenamento é capacidade e permanência dos dados. Os dois se complementam — um não substitui o outro.
-
-</details>
-
-<details>
-<summary>Com o texto da skill como prompt de sistema (384 palavras)</summary>
-
-> A RAM (Random Access Memory, memória de acesso aleatório) retém os dados que o processador está usando e deixa de retê-los quando a alimentação elétrica é interrompida; o armazenamento retém programas e arquivos e continua a retê-los quando a alimentação elétrica é interrompida.
->
-> Assumo um computador de uso geral, como um computador pessoal ou um telefone.
->
-> No uso comum, RAM nomeia a memória principal volátil e armazenamento nomeia a memória secundária não volátil. Volátil significa que o conteúdo não é retido sem alimentação elétrica. A RAM é a memória de trabalho: o processador lê e escreve nela os dados da execução atual. O armazenamento guarda programas e arquivos para uso posterior.
->
-> Na arquitetura comum, o processador executa instruções a partir da RAM, ou de uma cache (cópia dos dados de acesso mais frequente, com tempo de acesso menor que o da RAM). O sistema copia para a RAM o conteúdo necessário que está no armazenamento. A RAM tem tempo de acesso menor e capacidade menor. O armazenamento tem tempo de acesso maior, capacidade maior, e é lido e escrito em blocos por um controlador.
->
-> Exemplo: ao abrir um arquivo, o sistema lê o arquivo no armazenamento e copia o conteúdo para a RAM. Alterações ainda não gravadas existem na RAM. Se a alimentação é interrompida antes da gravação, essas alterações são perdidas. O arquivo já gravado no armazenamento permanece.
->
-> A separação não é absoluta. A memória virtual pode copiar páginas da RAM para uma área do armazenamento chamada swap (extensão temporária da RAM no armazenamento) quando a RAM está cheia; o processador continua a executar a partir da RAM, e esse acesso é muito mais lento. Arquivos mantidos só na RAM são perdidos quando a alimentação é interrompida. Alguns microcontroladores executam instruções direto de uma memória flash; a RAM continua volátil e a flash continua não volátil. Alguns módulos de memória persistente retêm dados sem alimentação e reduzem a separação entre as duas funções; a RAM comum e um SSD (solid-state drive, unidade de estado sólido) ou um HDD (hard disk drive, disco rígido) comuns não fazem isso. Uma carga residual na RAM pode permanecer por um intervalo curto após a interrupção da alimentação, mas isso não torna a RAM armazenamento confiável. Em anúncios, um valor alto em gigabytes costuma indicar armazenamento, não RAM.
+> Na linguagem do dia a dia, "memória do celular" costuma significar armazenamento, e "memória" sozinha costuma significar RAM. Quando alguém diz que o celular "tem 128 GB", está falando de armazenamento; quando diz "8 GB de RAM", está falando da memória de trabalho.
 
 </details>
