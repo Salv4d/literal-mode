@@ -35,6 +35,10 @@ near the start and excludes firm assessments. The two cases were run again:
   used "borrow" with its literal meaning and no "lends". The grader gives no reason, so the
   check is not yet a reliable signal. One run ended with an offer to give specific settings.
   Opus grading cost about US$ 0.38 per run of this case, against about US$ 0.01 with Haiku.
+- **Opus as grader, after the figurative-term rule:** one run scored 4 / 5. The metaphor
+  check failed on a reply whose first sentence says the pool "lends them out", a metaphor of
+  the reply's own, so this failure is correct. "Borrowed" came with its literal meaning.
+  The grader still reports only its votes, not the word it objected to.
 
 ## Version 0.3.0 text, 2026-11-29
 
