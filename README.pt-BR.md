@@ -95,20 +95,6 @@ limites:
 Aqui a resposta com a skill é mais longa porque acrescenta os limites (swap, cache, "128 GB
 de memória" num celular querendo dizer armazenamento).
 
-## Efeito medido
-
-Sonnet 5.5, os dez casos de teste em [`skills/literal-mode/evals/`](skills/literal-mode/evals/),
-três execuções cada, cada verificação avaliada pelo Haiku:
-
-| Configuração | Verificações aprovadas |
-| --- | --- |
-| Sem a skill | 52% |
-| Com a skill | 97% |
-| Texto da skill como prompt de sistema | 96% |
-
-As maiores mudanças: um passo de cada vez (de 0% para 100%), princípios antes do exemplo (de
-20% para 100%) e perguntar antes de um projeto de alto impacto (de 33% para 100%).
-
 ## Instalação
 
 Clone este repositório e copie as pastas das skills para o seu diretório de skills do Claude
@@ -143,8 +129,6 @@ Para usar em um projeto só, copie as pastas para `.claude/skills/` dentro desse
 | Claude Code, ou outra ferramenta que carrega skills | Instale a skill como acima e ligue com `/literal-mode` |
 | API, ou um app com campo de instruções longo (projetos, assistentes personalizados) | Cole tudo o que está no [SKILL.md](skills/literal-mode/SKILL.md) abaixo da segunda linha `---` como prompt de sistema ou instruções. Para ligar um módulo, acrescente a última linha `The user invoked this skill as /literal-mode tts.` (ou `aside`, ou `all`) |
 | Um app com campo de instruções curto | O texto da skill tem cerca de 8.800 caracteres. Use a entrevista abaixo para gerar uma versão mais curta, dentro do limite do campo |
-
-No Sonnet 5.5, o prompt de sistema funcionou tão bem quanto a skill (veja [Efeito medido](#efeito-medido)).
 
 ## Personalização
 
