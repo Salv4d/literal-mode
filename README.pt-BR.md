@@ -65,13 +65,13 @@ Sem a skill (303 palavras, com títulos, sete dicas, um resumo e uma oferta):
 > Se quiser, me diga **o modelo do seu celular** e o que você mais usa nele, e eu te ajudo a
 > avaliar melhor. Se decidir trocar, também posso sugerir opções dentro do seu orçamento.
 
-Com a skill (274 palavras: decisão, o fato que decide, consertos baratos e quando trocar):
+Com a skill (238 palavras: decisão, suposição, causas e o fato que muda a decisão):
 
-> Continue com ele por enquanto, se ele ainda recebe atualizações de segurança do fabricante.
-> Se não recebe mais, troque.
+> Continue com ele, desde que ele ainda receba atualizações de segurança. A lentidão de um
+> celular de 4 anos costuma ter causas que se corrigem sem trocar o aparelho.
 > [...]
-> Troque o aparelho em um destes dois casos: ele não recebe mais atualizações de segurança, ou
-> continua lento nos aplicativos que você usa mesmo depois dessas correções.
+> O fato que muda a decisão é o fim das atualizações de segurança. Sem elas, falhas conhecidas
+> ficam abertas, e isso é um risco concreto para aplicativos de banco. Nesse caso, troque.
 
 Outros modelos pelo OpenRouter, uma resposta cada, com o texto da skill como prompt de
 sistema (primeira frase de cada resposta):
@@ -79,11 +79,12 @@ sistema (primeira frase de cada resposta):
 | Modelo | Sem a skill | Com a skill |
 | --- | --- | --- |
 | GPT (`gpt-chat-latest`) | "Um celular com 4 anos de uso não precisa necessariamente ser trocado." | "Continue com o celular por enquanto." |
-| DeepSeek V4.1 Flash | "Resposta curta: com 4 anos, não dá para decidir só pela idade." | "Não troque só porque está lento: primeiro elimine as causas baratas." |
+| DeepSeek V4.1 Flash | "Resposta curta: com 4 anos, não dá para decidir só pela idade." | "Continue com ele até testar a causa da lentidão." |
 | Grok 4.7 | "Depende do que está causando a lentidão." | "Não há uma opção claramente superior." |
 
 O Grok com a skill não decidiu: listou as condições de cada opção e pediu o modelo e a
-capacidade da bateria.
+capacidade da bateria. As respostas do GPT e do Grok usaram um texto anterior da skill, antes
+das regras de analogia, layout e tamanho.
 
 ### O mecanismo primeiro, a analogia depois
 
@@ -98,25 +99,26 @@ Sem a skill (237 palavras), a explicação se apoia numa analogia:
 A analogia deixa de fora a principal diferença: os papéis na mesa não somem quando você vai
 embora, e o conteúdo da RAM some quando a energia acaba.
 
-Com a skill (556 palavras), o mecanismo vem primeiro e a analogia depois, marcada como
-comparação e com o ponto em que falha:
+Com a skill (379 palavras), o mecanismo vem primeiro, depois uma tabela de comparação e então
+a analogia, marcada como comparação e com o ponto em que falha:
 
-> A memória RAM guarda os dados que o processador está usando no momento e perde todo o
-> conteúdo quando o computador é desligado. O armazenamento (SSD ou HD) guarda os dados de
-> forma permanente, mas é muito mais lento.
+> A RAM (Random Access Memory, memória de acesso aleatório) guarda os dados que o computador
+> está usando neste momento e perde tudo quando a energia é desligada. O armazenamento (SSD ou
+> HD) guarda os dados de forma permanente, mesmo sem energia.
 > [...]
-> Uma comparação: a RAM funciona como uma mesa de trabalho e o armazenamento como um armário
-> de arquivos. Você só trabalha com o que está sobre a mesa, e o armário guarda tudo o que não
-> está em uso. A comparação deixa de valer em um ponto: tudo o que está na mesa é perdido
-> quando a energia é desligada.
+> **Analogia.** A RAM funciona como uma mesa de trabalho e o armazenamento como um armário de
+> arquivos: você tira do armário o que vai usar e coloca na mesa. A comparação deixa de valer
+> em um ponto: quando a energia acaba, a mesa é esvaziada e o que não foi devolvido ao armário
+> é perdido.
 
-A resposta com a skill é mais longa: acrescenta tempos de acesso, swap e os limites de cada
-parte.
+A resposta com a skill é mais longa: acrescenta a tabela e os três limites que mudam a
+conclusão (swap, os "128 GB" do celular que são armazenamento, e mais armazenamento não
+deixar o computador mais rápido).
 
 O DeepSeek V4.1 Flash pelo OpenRouter, com o texto da skill como prompt de sistema, fez o
-mesmo: mecanismo primeiro e depois "uma comparação: RAM funciona como a mesa onde você
-trabalha e o armazenamento como o armário onde os arquivos ficam guardados, exceto que a mesa
-é esvaziada toda vez que o computador desliga".
+mesmo em 236 palavras: uma tabela e depois "A RAM funciona como uma mesa de trabalho e o
+armazenamento como um armário de arquivos, exceto que tudo o que está sobre a mesa é apagado
+quando falta energia".
 
 ## Instalação
 

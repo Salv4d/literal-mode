@@ -18,6 +18,8 @@
 - New layout rules: a table for a comparison on three or more attributes, numbered lists for
   ordered steps, bulleted lists for parallel items, short paragraphs for explanation. Without
   them, models given the skill as a system prompt wrote only prose.
+- Length: each paragraph adds a fact the reader needs; the explanation order is not a set of
+  sections; limits are the ones that would make the conclusion wrong, usually one to three.
 - A new concept gets one analogy after the literal explanation, marked as a comparison and with
   the point where it stops holding. It never replaces the mechanism.
 - Interview defaults and both prompts match the new rules for missing information,

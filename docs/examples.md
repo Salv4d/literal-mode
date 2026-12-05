@@ -7,6 +7,8 @@ combinação de pergunta, modelo e condição.
   Com a skill, a sessão recebeu `/literal-mode` antes da pergunta.
 - **GPT, DeepSeek e Grok:** pelo OpenRouter, sem prompt de sistema ou com o texto do
   [SKILL.md](../skills/literal-mode/SKILL.md) como prompt de sistema.
+- **Versão do texto:** as respostas com a skill do Sonnet e do DeepSeek usam o texto atual. As do
+  GPT e do Grok usam o texto anterior às regras de analogia, layout e tamanho.
 
 ## Meu celular tem 4 anos e está lento. Troco ou continuo com ele?
 
@@ -45,21 +47,21 @@ combinação de pergunta, modelo e condição.
 </details>
 
 <details>
-<summary>Com a skill (274 palavras)</summary>
+<summary>Com a skill (238 palavras)</summary>
 
-> Continue com ele por enquanto, se ele ainda recebe atualizações de segurança do fabricante. Se não recebe mais, troque.
+> Continue com ele, desde que ele ainda receba atualizações de segurança. A lentidão de um celular de 4 anos costuma ter causas que se corrigem sem trocar o aparelho, e a troca só se justifica quando o fabricante para de corrigir falhas de segurança.
 >
-> Não sei o modelo, então parto de uma suposição geral. iPhones costumam receber atualizações por cerca de 6 a 7 anos, então um iPhone de 4 anos provavelmente ainda está coberto. Em Android intermediários, o suporte costuma terminar entre 3 e 5 anos após o lançamento, então o seu pode já ter perdido as atualizações. Se você me disser o modelo, eu confirmo.
+> Eu assumo que você usa o celular para tarefas comuns (mensagens, redes sociais, banco, navegador) e não para jogos pesados. Se você usa jogos ou aplicativos de edição de vídeo exigentes, o processador antigo pode ser o limite real, e a troca passa a fazer mais sentido.
 >
-> As atualizações de segurança decidem porque, sem elas, falhas conhecidas do sistema ficam sem correção. Isso expõe senhas, aplicativos de banco e dados pessoais, e nenhum ajuste no aparelho resolve esse problema.
+> As três causas mais comuns de lentidão nesse caso são:
 >
-> Se o celular ainda recebe atualizações, a lentidão costuma ter causas baratas de corrigir:
+> - **Armazenamento quase cheio:** com menos de 10% a 15% livre, o sistema demora mais para gravar e ler arquivos.
+> - **Bateria desgastada:** quando a bateria perde capacidade, o sistema reduz a velocidade do processador para evitar que o celular desligue sozinho. Os iPhones fazem isso, e alguns Androids também. Trocar a bateria custa muito menos que um aparelho novo.
+> - **Excesso de aplicativos em segundo plano:** aplicativos que rodam sem estar abertos ocupam memória e processador.
 >
-> - **Armazenamento quase cheio:** com menos de 10 a 15% de espaço livre, o sistema demora para gravar dados. Apague arquivos e aplicativos que você não usa.
-> - **Bateria desgastada:** quando a bateria perde capacidade, o sistema reduz a velocidade do processador para evitar que o aparelho desligue sozinho. No iPhone, veja em Ajustes > Bateria > Saúde da Bateria. A troca da bateria custa uma pequena parte do preço de um celular novo e recupera o desempenho.
-> - **Acúmulo de dados e aplicativos em segundo plano:** uma redefinição de fábrica apaga tudo e reinstala o sistema limpo. Faça backup antes.
+> O fato que muda a decisão é o fim das atualizações de segurança. Sem elas, falhas conhecidas ficam abertas, e isso é um risco concreto para aplicativos de banco. Nesse caso, troque.
 >
-> Troque o aparelho em um destes dois casos: ele não recebe mais atualizações de segurança, ou continua lento nos aplicativos que você usa mesmo depois dessas correções. No segundo caso, o limite está no processador e na memória do aparelho, e isso não tem conserto.
+> Próximo passo: me diga a marca e o modelo do celular. Com isso eu verifico se ele ainda recebe atualizações e indico qual das causas acima verificar primeiro.
 
 </details>
 
@@ -170,22 +172,30 @@ combinação de pergunta, modelo e condição.
 </details>
 
 <details>
-<summary>Com o texto da skill como prompt de sistema (264 palavras)</summary>
+<summary>Com o texto da skill como prompt de sistema (350 palavras)</summary>
 
-> Não troque só porque está lento: primeiro elimine as causas baratas e troque apenas se a lentidão continuar depois de uma reinstalação limpa, ou se o aparelho já não recebe atualizações de segurança.
+> Continue com ele até testar a causa da lentidão; troque só se a lentidão continuar depois de liberar armazenamento e restaurar o aparelho, ou se o modelo já não recebe atualizações de segurança. Assumo que é um Android de faixa média; se for iPhone ou um modelo topo de linha, muda apenas a data final de atualizações, que é mais longa.
 >
-> Assumo um Android de faixa média, com a bateria original de fábrica. Se for iPhone, a decisão depende do número de saúde da bateria, e a troca dela custa bem menos que um aparelho novo.
+> "Lento" não é um diagnóstico. Em aparelho de 4 anos, a lentidão quase sempre vem de armazenamento cheio, bateria degradada ou acúmulo de dados — três causas com conserto barato, não de processador gasto. Teste nesta ordem:
 >
-> A lentidão aos 4 anos tem quatro causas comuns, em ordem de probabilidade: bateria desgastada (a tensão cai sob carga e o sistema reduz a velocidade do processador), armazenamento quase cheio (memória flash perde velocidade de escrita acima de aproximadamente 90% de ocupação), acúmulo de apps rodando em segundo plano desde a compra, e atualizações de sistema feitas para hardware mais novo. Só a última não tem conserto.
+> 1. Armazenamento. Acima de 90% ocupado, a memória flash fica lenta para escrever. Libere pelo menos 10 GB e reinicie.
+> 2. Bateria. Abaixo de cerca de 80% da capacidade original, o sistema reduz a velocidade do processador para manter a autonomia. No iPhone isso aparece em Ajustes > Bateria > Saúde da Bateria; no Android, use um app de medição. A troca custa pouco.
+> 3. Dados acumulados. Restauração de fábrica, depois de fazer backup. Isso apaga o efeito de anos de apps instalados e removidos.
 >
-> O primeiro teste é o mais informativo: veja a saúde da bateria nos ajustes do sistema, ou observe se a lentidão piora quando a carga está abaixo de 30%. Se a bateria estiver abaixo de 80% da capacidade original, troque a bateria antes de qualquer outra decisão.
+> Se depois dos três a lentidão continuar, o limite é o hardware e a troca se justifica.
 >
-> Um motivo de troca que não tem relação com velocidade: se o aparelho parou de receber atualizações de segurança, ele fica sem correções de falhas conhecidas, e isso vale mais que a fluidez.
+> O fator que mais pesa contra continuar é o fim das atualizações de segurança, não a velocidade. Quando os patches param, apps de banco e navegador deixam de funcionar ou ficam sem correções de falhas conhecidas.
 >
-> Para eu fechar a recomendação, preciso de duas informações:
+> | Atributo | Continuar (com conserto) | Trocar |
+> | --- | --- | --- |
+> | Custo imediato | Bateria e limpeza: dezenas de reais | Aparelho novo: centenas a milhares |
+> | Desempenho | Volta perto do original, sem ganho além disso | Maior, com hardware mais novo |
+> | Atualizações de segurança | Terminam na data do modelo | 5 a 7 anos, nos modelos atuais |
 >
-> 1. Qual é o modelo e a versão do sistema, e até quando ele recebeu a última atualização de segurança?
-> 2. Qual é a saúde da bateria (porcentagem da capacidade original) ou quantas horas ele dura longe da tomada?
+> Para decidir, preciso de duas informações:
+>
+> 1. Qual é o modelo exato? Isso define a data final dos patches de segurança do seu aparelho.
+> 2. O que fica lento: abrir apps, digitar, câmera, ou tudo? Isso separa causa recuperável de limite real do processador.
 
 </details>
 
@@ -270,43 +280,29 @@ combinação de pergunta, modelo e condição.
 </details>
 
 <details>
-<summary>Com a skill (556 palavras)</summary>
+<summary>Com a skill (379 palavras)</summary>
 
-> A memória RAM guarda os dados que o processador está usando no momento e perde todo o conteúdo quando o computador é desligado. O armazenamento (SSD ou HD) guarda os dados de forma permanente, mas é muito mais lento.
+> A RAM (Random Access Memory, memória de acesso aleatório) guarda os dados que o computador está usando neste momento e perde tudo quando a energia é desligada. O armazenamento (SSD ou HD) guarda os dados de forma permanente, mesmo sem energia.
 >
-> **Princípio: o compromisso entre velocidade, capacidade, custo e persistência**
+> **Princípio.** Há uma troca entre velocidade e capacidade. A memória mais rápida custa mais por gigabyte, então os computadores combinam uma quantidade pequena de memória rápida (RAM) com uma quantidade grande de memória lenta e barata (armazenamento).
 >
-> Nenhuma tecnologia de memória é ao mesmo tempo rápida, grande, barata e permanente. Por isso o computador combina tipos diferentes, e cada um cumpre uma função.
+> **Funcionamento.** O processador não executa programas diretamente do armazenamento, porque ele é lento demais. Quando você abre um programa, o sistema operacional copia o programa e os dados dele do armazenamento para a RAM. O processador lê e escreve na RAM. Quando você salva um arquivo, o sistema copia os dados da RAM de volta para o armazenamento.
 >
-> - **RAM** (Random Access Memory, memória de acesso aleatório): é volátil, ou seja, mantém os dados só enquanto recebe energia. É rápida e cara por gigabyte, e por isso tem capacidade menor (tipicamente 8 a 64 GB).
-> - **Armazenamento**: é não volátil, ou seja, mantém os dados sem energia. É lento e barato por gigabyte, e por isso tem capacidade maior (tipicamente 256 GB a vários TB). Os tipos são o SSD (Solid State Drive, que usa chips de memória flash) e o HD (Hard Disk Drive, que usa discos magnéticos que giram).
+> | Atributo | RAM | Armazenamento (SSD/HD) |
+> | --- | --- | --- |
+> | Função | Dados em uso agora | Dados guardados a longo prazo |
+> | Sem energia | Perde tudo | Mantém tudo |
+> | Velocidade | Muito alta (nanossegundos) | Menor (microssegundos no SSD, milissegundos no HD) |
+> | Capacidade típica | 8 a 64 GB | 256 GB a vários TB |
+> | Custo por GB | Alto | Baixo |
 >
-> **Modelo: o processador trabalha apenas com dados na RAM**
+> **Analogia.** A RAM funciona como uma mesa de trabalho e o armazenamento como um armário de arquivos: você tira do armário o que vai usar e coloca na mesa. A comparação deixa de valer em um ponto: quando a energia acaba, a mesa é esvaziada e o que não foi devolvido ao armário é perdido.
 >
-> O processador não executa um programa diretamente do armazenamento. Quando você abre um programa ou arquivo, o sistema operacional copia os dados do armazenamento para a RAM, e o processador lê e altera essa cópia. Os dados só voltam ao armazenamento quando o programa os grava (por exemplo, quando você salva o arquivo).
+> **Limites que mudam a conclusão:**
 >
-> **Arquitetura: a hierarquia de memória**
->
-> Os níveis, do mais rápido e menor para o mais lento e maior, são:
->
-> 1. Registradores e cache, dentro do processador.
-> 2. RAM: acesso em cerca de 100 nanossegundos.
-> 3. SSD: acesso em cerca de 10 a 100 microssegundos, ou seja, de cem a mil vezes mais lento que a RAM.
-> 4. HD: acesso em cerca de 5 a 10 milissegundos, ou seja, cerca de cem vezes mais lento que um SSD.
->
-> Estes números são aproximados e variam com o modelo do componente. Esta descrição está simplificada: deixa de fora a diferença entre latência (tempo até o primeiro dado) e largura de banda (quantidade de dados por segundo).
->
-> Uma comparação: a RAM funciona como uma mesa de trabalho e o armazenamento como um armário de arquivos. Você só trabalha com o que está sobre a mesa, e o armário guarda tudo o que não está em uso. A comparação deixa de valer em um ponto: tudo o que está na mesa é perdido quando a energia é desligada.
->
-> **Exemplo concreto**
->
-> Você abre um documento de texto. O sistema copia o arquivo do SSD para a RAM, e suas edições alteram apenas a cópia na RAM. Se a energia acabar antes de você salvar, as edições são perdidas, e o arquivo no SSD continua na versão anterior.
->
-> **Limites e exceções**
->
-> - **Swap ou arquivo de paginação**: quando a RAM fica cheia, o sistema operacional move partes dela para uma área do armazenamento. Isso permite continuar funcionando, mas o computador fica muito mais lento, porque o armazenamento é muito mais lento que a RAM.
-> - **Uso do termo "memória" no comércio**: em celulares, "128 GB de memória" quase sempre se refere ao armazenamento, e não à RAM. Verifique as duas especificações separadamente.
-> - **Memória persistente**: existiram tecnologias intermediárias, como a Intel Optane, que eram não voláteis e mais rápidas que um SSD. A Intel encerrou essa linha, e ela não existe em computadores comuns.
+> - **Pouca RAM não impede de abrir programas, mas deixa o computador lento.** Quando a RAM enche, o sistema move dados para uma área do armazenamento chamada swap ou arquivo de paginação, que é muito mais lenta.
+> - **Em celulares, a palavra "memória" costuma indicar armazenamento.** Um celular "de 128 GB" tem 128 GB de armazenamento; a RAM dele é outro número, em geral de 4 a 16 GB.
+> - **Mais armazenamento não deixa o computador mais rápido.** Mais armazenamento permite guardar mais arquivos. A velocidade depende da quantidade de RAM e do tipo de armazenamento: um SSD é muito mais rápido que um HD.
 
 </details>
 
@@ -331,18 +327,22 @@ combinação de pergunta, modelo e condição.
 </details>
 
 <details>
-<summary>Com o texto da skill como prompt de sistema (326 palavras)</summary>
+<summary>Com o texto da skill como prompt de sistema (236 palavras)</summary>
 
-> RAM é a memória de trabalho: guarda os dados que o processador está usando naquele momento e perde todo o conteúdo quando o computador desliga. Armazenamento (SSD ou HD) guarda dados de forma permanente e mantém o conteúdo sem energia.
+> A RAM guarda os dados que o processador está usando neste momento e perde todo o conteúdo quando a energia é cortada; o armazenamento guarda os dados de forma permanente, sem energia.
 >
-> A diferença que decide o resto é a volatilidade. A RAM só mantém dados enquanto recebe energia, por isso o sistema precisa copiar para ela, antes de usar, tudo o que vem do armazenamento. O armazenamento mantém os dados sem energia, mas o processador não executa nada diretamente a partir dele.
+> | Atributo | RAM | Armazenamento |
+> | --- | --- | --- |
+> | Função | Área de trabalho do processador: programas abertos e dados em uso | Guarda arquivos, programas e o sistema operacional |
+> | Ao desligar | Perde todo o conteúdo | Mantém todo o conteúdo |
+> | Velocidade | Dezenas de vezes mais rápida que o armazenamento (nanossegundos contra microssegundos) | Lenta em comparação |
+> | Capacidade típica | 8 a 32 GB num computador | 256 GB a vários TB |
+> | Preço por gigabyte | Alto | Baixo |
 >
-> As outras diferenças vêm dessa primeira. A RAM é muito mais rápida: latência de dezenas de nanossegundos, contra dezenas de microssegundos de um SSD NVMe, e largura de banda de dezenas de GB/s, contra 5 a 14 GB/s. A RAM também é muito menor e mais cara por byte, por isso existe em quantidade limitada: 8 a 64 GB típicos, contra 500 GB a vários TB de armazenamento.
+> A consequência prática: a quantidade de RAM limita quantos programas podem ficar abertos ao mesmo tempo. Quando ela acaba, o sistema operacional move parte dos dados para o armazenamento, o que funciona (área de troca ou *swap*), mas deixa o computador lento, porque o armazenamento é muito mais devagar.
 >
-> Dois casos que borram a divisão, e que valem desde já. Primeiro, o sistema operacional pode usar o armazenamento como extensão lenta da RAM: é a área de troca (swap ou arquivo de paginação). Isso evita falhas por falta de memória, mas o desempenho cai muito, porque cada acesso passa a esperar o tempo do armazenamento. Segundo, existe RAM não volátil, que mantém dados sem energia, mas é rara e cara em computadores de uso geral.
+> A RAM funciona como uma mesa de trabalho e o armazenamento como um armário de arquivos, exceto que tudo o que está sobre a mesa é apagado quando falta energia.
 >
-> Uma comparação: RAM funciona como a mesa onde você trabalha e o armazenamento como o armário onde os arquivos ficam guardados, exceto que a mesa é esvaziada toda vez que o computador desliga, e você não vê o sistema carregando e descarregando a mesa: ele faz isso sozinho.
->
-> Na linguagem do dia a dia, "memória do celular" costuma significar armazenamento, e "memória" sozinha costuma significar RAM. Quando alguém diz que o celular "tem 128 GB", está falando de armazenamento; quando diz "8 GB de RAM", está falando da memória de trabalho.
+> Uma confusão comum de vocabulário: em anúncios de celular, "128 GB de memória" quase sempre significa armazenamento; a memória RAM desses aparelhos costuma ser de 4 a 12 GB.
 
 </details>

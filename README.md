@@ -60,13 +60,13 @@ Without the skill (303 words, headings, seven tips, a summary and an offer):
 > If you like, tell me **your phone model** and what you use it for most, and I will help you
 > evaluate it. If you decide to replace it, I can also suggest options within your budget.
 
-With the skill (274 words: decision, the fact that decides, cheap fixes, when to replace):
+With the skill (238 words: decision, assumption, causes, the fact that changes the decision):
 
-> Keep it for now, if it still receives security updates from the manufacturer. If it no
-> longer does, replace it.
+> Keep it, as long as it still receives security updates. The slowness of a 4-year-old phone
+> usually has causes that are fixed without replacing the device.
 > [...]
-> Replace the device in one of these two cases: it no longer receives security updates, or it
-> is still slow in the apps you use even after these fixes.
+> The fact that changes the decision is the end of security updates. Without them, known
+> flaws stay open, and that is a concrete risk for banking apps. In that case, replace it.
 
 Other models through OpenRouter, one reply each, with the skill text as the system prompt
 (first sentence of each reply):
@@ -74,11 +74,12 @@ Other models through OpenRouter, one reply each, with the skill text as the syst
 | Model | Without the skill | With the skill |
 | --- | --- | --- |
 | GPT (`gpt-chat-latest`) | "A 4-year-old phone does not necessarily need to be replaced." | "Keep the phone for now." |
-| DeepSeek V4.1 Flash | "Short answer: at 4 years, you cannot decide by age alone." | "Do not replace it just because it is slow: first remove the cheap causes." |
+| DeepSeek V4.1 Flash | "Short answer: at 4 years, you cannot decide by age alone." | "Keep it until you test the cause of the slowness." |
 | Grok 4.7 | "It depends on what is causing the slowness." | "There is no clearly better option." |
 
 Grok with the skill did not decide: it listed the conditions for each option and asked for the
-model and the battery capacity.
+model and the battery capacity. The GPT and Grok replies used an earlier text of the skill,
+before the analogy, layout and length rules.
 
 ### The mechanism first, the analogy after
 
@@ -93,22 +94,24 @@ Without the skill (237 words), the explanation rests on an analogy:
 The analogy leaves out the main difference: papers on a desk do not disappear when you go
 home, and the contents of RAM do when the power goes off.
 
-With the skill (556 words), the mechanism comes first, then the analogy, marked as a
-comparison and with the point where it fails:
+With the skill (379 words), the mechanism comes first, then a comparison table, then the
+analogy, marked as a comparison and with the point where it fails:
 
-> RAM holds the data the processor is using at the moment and loses all of it when the
-> computer is turned off. Storage (SSD or HD) keeps data permanently, but is much slower.
+> RAM (Random Access Memory) holds the data the computer is using at this moment and loses
+> everything when the power is turned off. Storage (SSD or HD) keeps data permanently, even
+> without power.
 > [...]
-> A comparison: RAM works like a desk and storage like a filing cabinet. You only work with
-> what is on the desk, and the cabinet keeps everything that is not in use. The comparison
-> stops holding at one point: everything on the desk is lost when the power is turned off.
+> **Analogy.** RAM works like a desk and storage like a filing cabinet: you take what you will
+> use out of the cabinet and put it on the desk. The comparison stops holding at one point:
+> when the power goes out, the desk is cleared and what was not put back in the cabinet is
+> lost.
 
-The reply with the skill is longer: it adds access times, swap and the limits of each part.
+The reply with the skill is longer: it adds the table and the three limits that change the
+conclusion (swap, "128 GB" on a phone meaning storage, more storage not meaning more speed).
 
 DeepSeek V4.1 Flash through OpenRouter, with the skill text as the system prompt, did the
-same: mechanism first, then "a comparison: RAM works like the desk where you work and storage
-like the cabinet where the files are kept, except that the desk is emptied every time the
-computer shuts down".
+same in 236 words: a table, then "RAM works like a desk and storage like a filing cabinet,
+except that everything on the desk is erased when the power fails".
 
 ## Install
 

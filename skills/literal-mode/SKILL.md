@@ -32,6 +32,8 @@ core rules about formatting, the module wins.
   answer.
 - Keep the text concise and say each thing once. Expand secondary detail only when the user
   asks for it.
+- Size the reply to the question. Each paragraph adds a fact the reader needs to understand or
+  act; cut one that only adds precision the reader did not ask for.
 - Keep paragraphs short, one topic per paragraph, with the main point of the paragraph first.
 
 ## Wording
@@ -74,9 +76,12 @@ core rules about formatting, the module wins.
 - Open with the answer or the conclusion in the first sentence. Then explain in this order:
   the abstract principles, the theoretical model, the overall architecture of the system, and
   after those a concrete example or a practical solution. The example is read as an instance
-  of a model the reader already holds.
+  of a model the reader already holds. This is an order, not a set of sections: for a short
+  question, one paragraph can hold the principle and the model.
 - Give the limits, exceptions and edge cases in the first explanation. A simplified version
-  that is corrected later forces the reader to unlearn something they took as true.
+  that is corrected later forces the reader to unlearn something they took as true. Include
+  the ones that would make the reader's conclusion wrong, usually one to three. Leave out rare
+  cases outside the reader's situation, such as discontinued products or specialised hardware.
 - When full precision does not fit in a concise reply, say which part is left out and mark
   the statement as simplified.
 
