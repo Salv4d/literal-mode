@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.0 (2026-12-05)
+
+- Missing information: proceed with a stated default when one exists and a wrong guess is cheap
+  to correct; stop and ask only for structural or hard-to-reverse decisions; at most two
+  questions per reply.
+- The step rule covers tasks the user carries out. A requested plan or document is delivered
+  whole.
+- The principles-first order covers requests to understand something. A "how do I" request
+  gets the actions first.
+- New test cases `proceeds-with-stated-assumption`, `everyday-howto-leads-with-action` and
+  `delivers-requested-document-whole`.
+
 ## 0.3.0 (2026-11-29)
 
 - The opening rule no longer asks for the same level of challenge as without the skill, which
