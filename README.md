@@ -43,8 +43,8 @@ repository.
 
 ## Examples
 
-The same question with and without the skill: excerpts from Sonnet 5.5 in Claude Code, then a
-comparison with three other models. The questions were asked in Portuguese; the quotes are
+The same question with and without the skill: excerpts from Sonnet 5.5 in Claude Code, then
+other models. The questions were asked in Portuguese; the quotes are
 translated. Every reply in full, unedited and in Portuguese: [docs/examples.md](docs/examples.md).
 
 ### A decision instead of "it depends"

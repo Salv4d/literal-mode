@@ -48,8 +48,8 @@ Os textos da skill estão em inglês. O rótulo "Passo 2 de 5" acima é a tradu�
 
 ## Exemplos
 
-A mesma pergunta com e sem a skill: trechos do Sonnet 5.5 no Claude Code e, depois, a
-comparação com outros três modelos. Todas as respostas completas e sem edição:
+A mesma pergunta com e sem a skill: trechos do Sonnet 5.5 no Claude Code e, depois,
+outros modelos. Todas as respostas completas e sem edição:
 [docs/examples.md](docs/examples.md).
 
 ### Uma decisão em vez de "depende"
