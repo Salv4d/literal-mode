@@ -85,22 +85,15 @@ personal preferences with no research behind them.
 
 ## Benchmark
 
-Version 0.1.0 on `claude-fable-5-2`: 28 of 28 checks passed with the skill, 18 of 28 without
-it, one run per configuration. Version 0.3.0 on `claude-sonnet-5-5`: 87 of 96 checks passed,
-against 83 of 96 for the 0.2.0 text, three runs per case. Version 0.4.0 on `claude-sonnet-5-5`:
-54 of 58 checks passed, mostly one run per case; the interview skill passed 28 of 30 in three
-runs per case. Details and limits: [docs/benchmark.md](docs/benchmark.md).
+Version 0.4.0 on `claude-sonnet-5-5`: 54 of 58 checks passed, mostly one run per case. The
+interview skill passed 28 of 30, three runs per case. Details and limits: [docs/benchmark.md](docs/benchmark.md).
 
 ## Limits
 
-- Replies with the skill were longer in 5 of 6 cases of the first benchmark. The "concise"
-  rule is not yet measured.
-- Tested with two models (`claude-fable-5-2` and `claude-sonnet-5-5`) in Claude Code, on
-  different versions of the text.
+- The "concise" rule is not measured.
+- Measured only on `claude-sonnet-5-5` in Claude Code.
 - In a separate test of four everyday questions with the 0.4.0 text, 6 of 12 replies ended by
   asking for a detail ("tell me the phone model"). The count was made by text pattern.
-- The metaphor check of the concept case failed in every run until the figurative-term rule;
-  the grader reports only its votes, so a failure is explained only by reading the reply.
 - The order "principles before examples" is a preference. Some readers learn better from the
   example first.
 

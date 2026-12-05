@@ -49,5 +49,5 @@ skills/<skill>/evals/<case-name>/
 ```
 
 This is the layout that `claude plugin eval` reads. The numbers in
-[docs/benchmark.md](docs/benchmark.md) came from running each case with and without the
-skill and grading every assertion with a separate model.
+[docs/benchmark.md](docs/benchmark.md) came from running each case with the skill loaded
+and grading every assertion with a separate model.

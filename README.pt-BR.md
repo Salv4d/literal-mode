@@ -91,25 +91,17 @@ quais regras são preferências pessoais, sem pesquisa que as sustente.
 
 ## Benchmark
 
-Versão 0.1.0 no `claude-fable-5-2`: 28 de 28 verificações passaram com a skill e 18 de 28 sem
-ela, com uma execução por configuração. Versão 0.3.0 no `claude-sonnet-5-5`: 87 de 96
-verificações passaram, contra 83 de 96 do texto 0.2.0, com três execuções por caso. Versão 0.4.0
-no `claude-sonnet-5-5`: 54 de 58 verificações passaram, na maioria com uma execução por caso; a
-skill de entrevista passou em 28 de 30, com três execuções por caso. Detalhes e limitações:
+Versão 0.4.0 no `claude-sonnet-5-5`: 54 de 58 verificações passaram, na maioria com uma
+execução por caso. A skill de entrevista passou em 28 de 30, com três execuções por caso. Detalhes e limitações:
 [docs/benchmark.md](docs/benchmark.md) (em inglês).
 
 ## Limitações
 
-- As respostas com a skill foram mais longas em 5 dos 6 casos do primeiro benchmark. A regra
-  de concisão ainda não foi medida.
-- Testada com dois modelos (`claude-fable-5-2` e `claude-sonnet-5-5`) no Claude Code, em
-  versões diferentes do texto.
+- A regra de concisão não é medida.
+- Medida só no `claude-sonnet-5-5`, no Claude Code.
 - Num teste separado com quatro perguntas do dia a dia e o texto 0.4.0, 6 de 12 respostas
   terminaram pedindo um dado ("me diga o modelo do celular"). A contagem foi feita por padrão
   de texto.
-- A verificação de metáfora do caso de explicação de conceito falhou em todas as execuções até
-  a regra do termo de origem figurada; o avaliador mostra só os votos, então uma falha só é
-  explicada lendo a resposta.
 - A ordem "princípios antes de exemplos" é uma preferência. Algumas pessoas aprendem melhor
   começando pelo exemplo.
 
