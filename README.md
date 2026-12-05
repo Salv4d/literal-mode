@@ -33,7 +33,7 @@ repository.
 | Area | Rule |
 | --- | --- |
 | Opening | The answer is in the first sentence. No greeting, recap or closing offer |
-| Wording | Literal language. No metaphors, idioms, irony or subtext. A technical term with a figurative origin ("deadlock") stays, followed by its literal meaning the first time it appears. What software does is described with a literal verb ("assigns", not "lends") |
+| Wording | Literal language. No metaphors, idioms, irony or subtext. A technical term with a figurative origin ("deadlock") stays, followed by its literal meaning the first time it appears. What software does is described with a literal verb ("assigns", not "lends"). An analogy comes only after the literal explanation, marked as a comparison and with the point where it stops holding |
 | Explanations | After the answer: principles, model, architecture, example. Limits and edge cases up front. A "how do I" request gets the actions first |
 | Missing information | With a reasonable default, proceeds and states the assumption near the start. Stops and asks only on a structural or costly-to-reverse decision, with at most two questions. Decides trivial things alone |
 | Choices | Names one recommended option and the deciding reason, not a list |
@@ -59,27 +59,27 @@ Without the skill (303 words, headings, seven tips, a summary and an offer):
 > If you like, tell me **your phone model** and what you use it for most, and I will help you
 > evaluate it. If you decide to replace it, I can also suggest options within your budget.
 
-With the skill (211 words: decision, reasons, assumption, the fact that changes the decision):
+With the skill (274 words: decision, the fact that decides, cheap fixes, when to replace):
 
-> **Keep it**, as long as it still receives security updates. On 4-year-old phones, slowness
-> usually has two causes that are cheap to fix: a worn battery and almost-full storage.
+> Keep it for now, if it still receives security updates from the manufacturer. If it no
+> longer does, replace it.
 > [...]
-> **The fact that changes the choice:** if the manufacturer stopped sending security updates,
-> replace it.
+> Replace the device in one of these two cases: it no longer receives security updates, or it
+> is still slow in the apps you use even after these fixes.
 
 Other models through OpenRouter, one reply each, with the skill text as the system prompt
 (first sentence of each reply):
 
 | Model | Without the skill | With the skill |
 | --- | --- | --- |
-| GPT (`gpt-chat-latest`) | "A 4-year-old phone does not necessarily need to be replaced." | "Keep it for now." |
-| DeepSeek V4.1 Flash | "Short answer: at 4 years, you cannot decide by age alone." | "Keep the phone and do the low-cost repairs first." |
-| Grok 4.7 | "It depends on what is causing the slowness." | "Neither option is clearly better just because the phone is 4 years old and slow." |
+| GPT (`gpt-chat-latest`) | "A 4-year-old phone does not necessarily need to be replaced." | "Keep the phone for now." |
+| DeepSeek V4.1 Flash | "Short answer: at 4 years, you cannot decide by age alone." | "Do not replace it just because it is slow: first remove the cheap causes." |
+| Grok 4.7 | "It depends on what is causing the slowness." | "There is no clearly better option." |
 
-Grok with the skill did not decide: it named the deciding facts and asked for the model and
-the battery capacity.
+Grok with the skill did not decide: it listed the conditions for each option and asked for the
+model and the battery capacity.
 
-### Literal wording instead of an analogy
+### The mechanism first, the analogy after
 
 "What is the difference between RAM and storage?"
 
@@ -89,26 +89,30 @@ Without the skill (237 words), the explanation rests on an analogy:
 > - **Storage** is the **filing cabinet/drawer**, where all the documents are kept.
 > - **RAM** is the **desk**, where you put only what you are using now.
 
-With the skill (342 words), the same idea is stated literally, with a concrete case and the
-limits:
+The analogy leaves out the main difference: papers on a desk do not disappear when you go
+home, and the contents of RAM do when the power goes off.
 
-> RAM holds the data the processor is using now and loses everything when the computer shuts
-> down. Storage (SSD or HD) keeps data permanently, even without power, but is much slower.
+With the skill (506 words), the mechanism comes first, then the analogy, marked as a
+comparison and with the point where it fails:
+
+> RAM holds the data the processor is using now and loses everything when the power is
+> turned off. Storage (SSD or HD) keeps data permanently, without power, but is much slower.
 > [...]
-> **Example:** you open a document in a text editor. The file is copied from the SSD to RAM.
-> You edit the text, and the changes exist only in RAM. If the power goes out before you save,
-> the changes are lost.
+> **Comparison**
+> RAM works like a desk and storage like a filing cabinet: you take what you will use out of
+> the drawer and put it on the desk, where access is fast. The comparison stops holding at one
+> point: everything on the desk is erased when the power is turned off, which does not happen
+> with a real desk.
 
-The reply with the skill is longer here because it adds the limits (swap, cache, "128 GB of
-memory" on a phone meaning storage).
+The reply with the skill is longer: it adds access times, swap and the limits of each part.
 
 Other models through OpenRouter, one reply each, with the skill text as the system prompt:
 
 | Model | Without the skill | With the skill |
 | --- | --- | --- |
-| GPT (`gpt-chat-latest`) | Analogy: desk and filing cabinet | No analogy. The same unsaved-document example as Sonnet |
-| DeepSeek V4.1 Flash | Analogy: desk and cabinet | No analogy. Explains through access time and cost per gigabyte |
-| Grok 4.7 | Analogy: desk and cabinet | No analogy, but 597 words with details nobody asked for (DRAM refresh, NVDIMM) |
+| GPT (`gpt-chat-latest`) | Analogy: desk and filing cabinet, as the explanation | Mechanism, no analogy |
+| DeepSeek V4.1 Flash | Analogy: desk and cabinet, as the explanation | Mechanism, no analogy (written in European Portuguese) |
+| Grok 4.7 | Analogy: desk and cabinet, as the explanation | Mechanism, no analogy |
 
 ## Install
 

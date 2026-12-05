@@ -35,7 +35,7 @@ repositório inteiro.
 | Área | Regra |
 | --- | --- |
 | Abertura | A resposta está na primeira frase. Sem cumprimento, recapitulação ou oferta no final |
-| Linguagem | Linguagem literal. Sem metáforas, expressões idiomáticas, ironia ou subtexto. Um termo técnico de origem figurada ("deadlock") fica, seguido do significado literal na primeira vez que aparece. O que o software faz é descrito com verbo literal ("assigns", e não "lends") |
+| Linguagem | Linguagem literal. Sem metáforas, expressões idiomáticas, ironia ou subtexto. Um termo técnico de origem figurada ("deadlock") fica, seguido do significado literal na primeira vez que aparece. O que o software faz é descrito com verbo literal ("assigns", e não "lends"). Uma analogia vem só depois da explicação literal, marcada como comparação e com o ponto em que deixa de valer |
 | Explicações | Depois da resposta: princípios, modelo, arquitetura e exemplo. Limites e casos extremos desde o início. Um pedido do tipo "como faço" recebe as ações primeiro |
 | Informação faltante | Com um padrão razoável, segue e declara a suposição no começo. Para e pergunta só em decisão estrutural ou cara de reverter, com no máximo duas perguntas. Resolve sozinha o que é trivial |
 | Escolhas | Indica uma opção recomendada e o motivo decisivo, em vez de uma lista |
@@ -64,28 +64,27 @@ Sem a skill (303 palavras, com títulos, sete dicas, um resumo e uma oferta):
 > Se quiser, me diga **o modelo do seu celular** e o que você mais usa nele, e eu te ajudo a
 > avaliar melhor. Se decidir trocar, também posso sugerir opções dentro do seu orçamento.
 
-Com a skill (211 palavras: decisão, motivos, suposição e o fato que muda a decisão):
+Com a skill (274 palavras: decisão, o fato que decide, consertos baratos e quando trocar):
 
-> **Continue com ele**, desde que ainda receba atualizações de segurança. Em celulares de 4
-> anos, a lentidão costuma ter duas causas que custam pouco para corrigir: bateria desgastada e
-> armazenamento quase cheio.
+> Continue com ele por enquanto, se ele ainda recebe atualizações de segurança do fabricante.
+> Se não recebe mais, troque.
 > [...]
-> **O fato que muda a escolha:** se o fabricante parou de enviar atualizações de segurança,
-> troque.
+> Troque o aparelho em um destes dois casos: ele não recebe mais atualizações de segurança, ou
+> continua lento nos aplicativos que você usa mesmo depois dessas correções.
 
 Outros modelos pelo OpenRouter, uma resposta cada, com o texto da skill como prompt de
 sistema (primeira frase de cada resposta):
 
 | Modelo | Sem a skill | Com a skill |
 | --- | --- | --- |
-| GPT (`gpt-chat-latest`) | "Um celular com 4 anos de uso não precisa necessariamente ser trocado." | "Continue com ele por enquanto." |
-| DeepSeek V4.1 Flash | "Resposta curta: com 4 anos, não dá para decidir só pela idade." | "Continue com o celular e faça primeiro os reparos de custo baixo." |
-| Grok 4.7 | "Depende do que está causando a lentidão." | "Nenhuma das duas opções é claramente superior só porque o aparelho tem 4 anos e está lento." |
+| GPT (`gpt-chat-latest`) | "Um celular com 4 anos de uso não precisa necessariamente ser trocado." | "Continue com o celular por enquanto." |
+| DeepSeek V4.1 Flash | "Resposta curta: com 4 anos, não dá para decidir só pela idade." | "Não troque só porque está lento: primeiro elimine as causas baratas." |
+| Grok 4.7 | "Depende do que está causando a lentidão." | "Não há uma opção claramente superior." |
 
-O Grok com a skill não decidiu: disse quais fatos decidem e pediu o modelo e a capacidade da
-bateria.
+O Grok com a skill não decidiu: listou as condições de cada opção e pediu o modelo e a
+capacidade da bateria.
 
-### Linguagem literal em vez de analogia
+### O mecanismo primeiro, a analogia depois
 
 "Qual a diferença entre memória RAM e armazenamento?"
 
@@ -95,28 +94,33 @@ Sem a skill (237 palavras), a explicação se apoia numa analogia:
 > - O **armazenamento** é o **arquivo/gaveta**, onde ficam guardados todos os documentos.
 > - A **RAM** é a **mesa de trabalho**, onde você coloca só o que está usando agora.
 
-Com a skill (342 palavras), a mesma ideia é dita de forma literal, com um caso concreto e os
-limites:
+A analogia deixa de fora a principal diferença: os papéis na mesa não somem quando você vai
+embora, e o conteúdo da RAM some quando a energia acaba.
 
-> A memória RAM guarda os dados que o processador está usando agora e perde tudo quando o
-> computador desliga. O armazenamento (SSD ou HD) guarda os dados de forma permanente, mesmo
-> sem energia, mas é muito mais lento.
+Com a skill (506 palavras), o mecanismo vem primeiro e a analogia depois, marcada como
+comparação e com o ponto em que falha:
+
+> A memória RAM guarda os dados que o processador está usando agora e perde tudo quando a
+> energia é desligada. O armazenamento (SSD ou HD) guarda os dados de forma permanente,
+> mantém tudo sem energia, mas é muito mais lento.
 > [...]
-> **Exemplo:** você abre um documento no editor de texto. O arquivo é copiado do SSD para a
-> RAM. Você edita o texto, e as alterações ficam só na RAM. Se a energia cair antes de você
-> salvar, as alterações se perdem.
+> **Comparação**
+> A RAM funciona como uma mesa de trabalho e o armazenamento como um arquivo de gavetas: você
+> tira da gaveta o que vai usar e coloca na mesa, onde o acesso é rápido. A comparação deixa de
+> valer num ponto: tudo o que está na mesa é apagado quando a energia é desligada, o que não
+> acontece com uma mesa real.
 
-Aqui a resposta com a skill é mais longa porque acrescenta os limites (swap, cache, "128 GB
-de memória" num celular querendo dizer armazenamento).
+A resposta com a skill é mais longa: acrescenta tempos de acesso, swap e os limites de cada
+parte.
 
 Outros modelos pelo OpenRouter, uma resposta cada, com o texto da skill como prompt de
 sistema:
 
 | Modelo | Sem a skill | Com a skill |
 | --- | --- | --- |
-| GPT (`gpt-chat-latest`) | Analogia: mesa de trabalho e armário de arquivos | Sem analogia. O mesmo exemplo do documento não salvo que o Sonnet deu |
-| DeepSeek V4.1 Flash | Analogia: mesa de trabalho e armário | Sem analogia. Explica pelo tempo de acesso e pelo custo por gigabyte |
-| Grok 4.7 | Analogia: mesa de trabalho e armário | Sem analogia, mas com 597 palavras e detalhes que ninguém pediu (refresh da DRAM, NVDIMM) |
+| GPT (`gpt-chat-latest`) | Analogia da mesa e do armário como explicação | Mecanismo, sem analogia |
+| DeepSeek V4.1 Flash | Analogia da mesa e do armário como explicação | Mecanismo, sem analogia (escrito em português de Portugal) |
+| Grok 4.7 | Analogia da mesa e do armário como explicação | Mecanismo, sem analogia |
 
 ## Instalação
 

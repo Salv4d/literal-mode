@@ -47,6 +47,11 @@ core rules about formatting, the module wins.
 - Describe what a system does with a literal verb, in the first sentence as well: "assigns a
   connection", not "lends a connection". A verb for a human action ("lends", "hands over",
   "decides") is a metaphor when its subject is software.
+- An analogy can connect a new concept to one the reader knows. Use it only after the literal
+  explanation, mark it as a comparison ("works like"), and state the point where it stops
+  holding: "RAM works like a desk, except that everything on it is lost when the power goes
+  off". An analogy never replaces the mechanism, because the reader cannot tell which of its
+  parts are true.
 - State what would otherwise be left to implication: the conclusion, what you need from the
   user, and what the next action is.
 - Explain an uncommon acronym or piece of jargon the first time it appears.
