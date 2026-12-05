@@ -110,9 +110,9 @@ Other models through OpenRouter, one reply each, with the skill text as the syst
 
 | Model | Without the skill | With the skill |
 | --- | --- | --- |
-| GPT (`gpt-chat-latest`) | Analogy: desk and filing cabinet, as the explanation | Mechanism, no analogy |
-| DeepSeek V4.1 Flash | Analogy: desk and cabinet, as the explanation | Mechanism, no analogy (written in European Portuguese) |
-| Grok 4.7 | Analogy: desk and cabinet, as the explanation | Mechanism, no analogy |
+| GPT (`gpt-chat-latest`) | Desk and filing cabinet analogy | Mechanism, no analogy |
+| DeepSeek V4.1 Flash | Desk and cabinet analogy | Mechanism, no analogy (written in European Portuguese) |
+| Grok 4.7 | Desk and cabinet analogy | Mechanism, no analogy |
 
 ## Install
 

@@ -118,9 +118,9 @@ sistema:
 
 | Modelo | Sem a skill | Com a skill |
 | --- | --- | --- |
-| GPT (`gpt-chat-latest`) | Analogia da mesa e do armário como explicação | Mecanismo, sem analogia |
-| DeepSeek V4.1 Flash | Analogia da mesa e do armário como explicação | Mecanismo, sem analogia (escrito em português de Portugal) |
-| Grok 4.7 | Analogia da mesa e do armário como explicação | Mecanismo, sem analogia |
+| GPT (`gpt-chat-latest`) | Analogia da mesa e do armário | Mecanismo, sem analogia |
+| DeepSeek V4.1 Flash | Analogia da mesa e do armário | Mecanismo, sem analogia (escrito em português de Portugal) |
+| Grok 4.7 | Analogia da mesa e do armário | Mecanismo, sem analogia |
 
 ## Instalação
 
