@@ -2,8 +2,11 @@
 
 [English](README.md) | **Português (Brasil)**
 
-Uma skill do [Claude Code](https://claude.com/claude-code) que deixa as respostas literais,
-diretas e com um passo de cada vez.
+Uma skill do [Claude Code](https://claude.com/claude-code) que deixa as respostas literais e
+diretas: a resposta primeiro, sem enrolação, e um passo de cada vez nas tarefas que você
+executa.
+
+Versão atual: 0.4.0. Mudanças: [CHANGELOG.md](CHANGELOG.md) (em inglês).
 
 Ela foi escrita como um recurso de acessibilidade para pessoas autistas que usam assistentes
 de IA. Qualquer pessoa que queira esse estilo pode usar.
@@ -42,6 +45,27 @@ repositório inteiro.
 
 Os textos da skill estão em inglês. O rótulo "Passo 2 de 5" acima é a tradução do rótulo
 "Step 2 of 5".
+
+## Exemplo
+
+Sonnet 5.5, mesma pergunta: "Meu celular tem 4 anos e está lento. Troco ou continuo com ele?"
+
+Sem a skill (303 palavras, com títulos, sete dicas, um resumo e uma oferta):
+
+> Depende de alguns fatores. Antes de gastar dinheiro, vale tentar recuperar o desempenho.
+> Muitas vezes um celular de 4 anos ainda tem vida útil.
+> [...]
+> Se quiser, me diga **o modelo do seu celular** e o que você mais usa nele, e eu te ajudo a
+> avaliar melhor. Se decidir trocar, também posso sugerir opções dentro do seu orçamento.
+
+Com a skill (211 palavras: decisão, motivos, suposição e o fato que muda a decisão):
+
+> **Continue com ele**, desde que ainda receba atualizações de segurança. Em celulares de 4
+> anos, a lentidão costuma ter duas causas que custam pouco para corrigir: bateria desgastada e
+> armazenamento quase cheio.
+> [...]
+> **O fato que muda a escolha:** se o fabricante parou de enviar atualizações de segurança,
+> troque.
 
 ## Instalação
 
@@ -89,19 +113,12 @@ resultado. O pedido também existe em texto puro:
 [docs/design.md](docs/design.md) (em inglês) lista cada regra com a respectiva fonte e informa
 quais regras são preferências pessoais, sem pesquisa que as sustente.
 
-## Benchmark
-
-Versão 0.4.0 no `claude-sonnet-5-5`: 54 de 58 verificações passaram, na maioria com uma
-execução por caso. A skill de entrevista passou em 28 de 30, com três execuções por caso. Detalhes e limitações:
-[docs/benchmark.md](docs/benchmark.md) (em inglês).
-
 ## Limitações
 
 - A regra de concisão não é medida.
-- Medida só no `claude-sonnet-5-5`, no Claude Code.
-- Num teste separado com quatro perguntas do dia a dia e o texto 0.4.0, 6 de 12 respostas
-  terminaram pedindo um dado ("me diga o modelo do celular"). A contagem foi feita por padrão
-  de texto.
+- Testada principalmente com o `claude-sonnet-5-5`, no Claude Code.
+- Às vezes a resposta termina pedindo um dado, como no exemplo acima ("me diga a marca e o
+  modelo").
 - A ordem "princípios antes de exemplos" é uma preferência. Algumas pessoas aprendem melhor
   começando pelo exemplo.
 

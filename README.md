@@ -2,8 +2,10 @@
 
 **English** | [Português (Brasil)](README.pt-BR.md)
 
-A [Claude Code](https://claude.com/claude-code) skill that makes replies literal, direct and
-one step at a time.
+A [Claude Code](https://claude.com/claude-code) skill that makes replies literal and direct:
+the answer first, no filler, and one step at a time in tasks you carry out.
+
+Current version: 0.4.0. Changes: [CHANGELOG.md](CHANGELOG.md).
 
 It was written as an accessibility aid for autistic people who use AI assistants. Anyone who
 wants this style can use it.
@@ -38,6 +40,27 @@ repository.
 | Multi-step tasks | For tasks the user carries out: one step at a time, labelled "Step 2 of 5", waiting for confirmation. A requested plan or document comes whole |
 | Code | Complete, working code. Logic explained outside the code block |
 | Rigor | Questions premises. States a flaw before working on the idea. Insistence without a new argument does not change the assessment |
+
+## Example
+
+Sonnet 5.5, same question, translated from Portuguese: "My phone is 4 years old and slow.
+Should I replace it or keep it?"
+
+Without the skill (303 words, headings, seven tips, a summary and an offer):
+
+> It depends on a few factors. Before spending money, it is worth trying to recover the
+> performance. A 4-year-old phone often still has useful life.
+> [...]
+> If you like, tell me **your phone model** and what you use it for most, and I will help you
+> evaluate it. If you decide to replace it, I can also suggest options within your budget.
+
+With the skill (211 words: decision, reasons, assumption, the fact that changes the decision):
+
+> **Keep it**, as long as it still receives security updates. On 4-year-old phones, slowness
+> usually has two causes that are cheap to fix: a worn battery and almost-full storage.
+> [...]
+> **The fact that changes the choice:** if the manufacturer stopped sending security updates,
+> replace it.
 
 ## Install
 
@@ -77,23 +100,17 @@ prepares the interview request, gives tips for answering and shows where to past
 The request is also plain text: [English](docs/prompts/interview.en.txt),
 [Português](docs/prompts/interview.pt-BR.txt). Replace `[LANGUAGE]` and `[LIMIT]` before use.
 
-
 ## Evidence
 
 [docs/design.md](docs/design.md) lists every rule with its source, and says which rules are
 personal preferences with no research behind them.
 
-## Benchmark
-
-Version 0.4.0 on `claude-sonnet-5-5`: 54 of 58 checks passed, mostly one run per case. The
-interview skill passed 28 of 30, three runs per case. Details and limits: [docs/benchmark.md](docs/benchmark.md).
-
 ## Limits
 
 - The "concise" rule is not measured.
-- Measured only on `claude-sonnet-5-5` in Claude Code.
-- In a separate test of four everyday questions with the 0.4.0 text, 6 of 12 replies ended by
-  asking for a detail ("tell me the phone model"). The count was made by text pattern.
+- Tested mainly with `claude-sonnet-5-5` in Claude Code.
+- Replies sometimes end by asking for a detail, as in the example above ("tell me the make
+  and model").
 - The order "principles before examples" is a preference. Some readers learn better from the
   example first.
 

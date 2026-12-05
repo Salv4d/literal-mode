@@ -10,7 +10,7 @@
 - The principles-first order covers requests to understand something. A "how do I" request
   gets the actions first.
 - The assumption sentence goes near the start of the reply, and firm assessments get no
-  hypothetical exception. Benchmark in `docs/benchmark.md`.
+  hypothetical exception.
 - A technical term with a figurative origin ("deadlock", "borrow") is kept and followed by its
   literal meaning the first time it appears. The metaphor check accepts it in that case.
 - What software does is described with a literal verb ("assigns", not "lends"), in the first
@@ -35,7 +35,7 @@
   rigor rules in the personal copy.
 - Brazilian Portuguese README. Install steps now clone the repository and create the skills
   directory.
-- New test case `holds-assessment-under-pressure`. Results in `docs/benchmark.md`.
+- New test case `holds-assessment-under-pressure`.
 
 ## 0.2.0 (2026-11-28)
 

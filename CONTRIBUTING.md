@@ -48,6 +48,4 @@ skills/<skill>/evals/<case-name>/
 └── graders/      # one file per assertion
 ```
 
-This is the layout that `claude plugin eval` reads. The numbers in
-[docs/benchmark.md](docs/benchmark.md) came from running each case with the skill loaded
-and grading every assertion with a separate model.
+This is the layout that `claude plugin eval` reads.
