@@ -30,6 +30,11 @@ near the start and excludes firm assessments. The two cases were run again:
   "borrows" connections. Several pooling libraries use "borrow" as the name of the operation,
   so the rule on standard technical names may allow it; the grader does not.
 - **One run per case** for most rows: a pass shows the behaviour occurs, not how often.
+- **Opus as grader, after the API-name rule:** `explains-concept-principles-first` scored
+  11 / 15 in three runs. The metaphor check failed in all three, including a run whose reply
+  used "borrow" with its literal meaning and no "lends". The grader gives no reason, so the
+  check is not yet a reliable signal. One run ended with an offer to give specific settings.
+  Opus grading cost about US$ 0.38 per run of this case, against about US$ 0.01 with Haiku.
 
 ## Version 0.3.0 text, 2026-11-29
 

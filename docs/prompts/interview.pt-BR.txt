@@ -18,10 +18,10 @@ As nove perguntas e o padrão de cada uma
 1. Idioma das respostas e dos nomes no código. Padrão: o idioma da entrevista; código em inglês.
 2. Tamanho e abertura. Padrão: resposta na primeira frase, conciso, detalhe só quando eu pedir.
 3. Linguagem. Padrão: literal, termos explicados na primeira vez, conclusão e próxima ação declaradas.
-4. Ordem da explicação. Padrão: princípios, modelo, arquitetura e depois exemplo, com os limites desde o início.
-5. Informação faltando. Padrão: perguntar em decisão de alto impacto, decidir sozinho o que é trivial.
+4. Ordem da explicação. Padrão: quando eu peço pra entender algo, princípios, modelo, arquitetura e depois exemplo, com os limites desde o início; em "como faço", as ações primeiro.
+5. Informação faltando. Padrão: seguir com um padrão razoável e dizer qual no começo; perguntar, no máximo duas perguntas, só em decisão estrutural ou difícil de desfazer.
 6. Escolha entre opções. Padrão: uma recomendação e o motivo que decide.
-7. Tarefas de vários passos. Padrão: um passo, "Passo 2 de 5", esperar confirmação.
+7. Tarefas de vários passos. Padrão: em tarefa que eu executo, um passo, "Passo 2 de 5", esperar confirmação; plano ou documento que eu peço vem inteiro.
 8. Formatação, ou texto corrido pra ouvir em leitor de voz. Padrão: parágrafos curtos; listas e tabelas onde couberem.
 9. Como escrever uma discordância, e o que nunca deve aparecer. Padrão: direto, sem enchimento por educação.
 

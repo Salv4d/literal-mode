@@ -49,10 +49,10 @@ there is none. This question is not counted in the nine below.
 | 1 | Language of replies, and language of names and comments in code | Reply in the interview language; code in English |
 | 2 | Length and opening | Answer in the first sentence, concise, detail on request |
 | 3 | Wording: figurative language, jargon, how explicit the conclusion is | Literal, terms explained on first use, conclusion and next action stated |
-| 4 | Order of an explanation | Principles, model, architecture, then example, with limits from the start |
-| 5 | Missing information | Ask on high-impact decisions, decide trivial ones |
+| 4 | Order of an explanation | When the user asks to understand: principles, model, architecture, then example, with limits from the start. For "how do I": the actions first |
+| 5 | Missing information | Proceed with a reasonable default and state it at the start; ask, at most two questions, only on structural or hard-to-reverse decisions |
 | 6 | Choosing between options | One recommendation and the deciding reason |
-| 7 | Tasks with several steps | One step, "Step 2 of 5", wait for confirmation |
+| 7 | Tasks with several steps | For tasks the user carries out: one step, "Step 2 of 5", wait for confirmation. A requested plan or document comes whole |
 | 8 | Layout: paragraphs, lists, tables, emoji, or prose to be heard through text-to-speech | Short paragraphs; lists and tables where they fit |
 | 9 | Wording of a disagreement, and anything that should never appear in a reply | Direct, no polite filler |
 

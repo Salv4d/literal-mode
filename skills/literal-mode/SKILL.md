@@ -42,6 +42,9 @@ core rules about formatting, the module wins.
 - A figurative term that is the standard technical name of something ("garbage collection",
   "deadlock") is the literal name in its field. Use it for the thing it names. In the rest of
   the sentence, use verbs that state the operation: "assigns", "sends", "stops".
+- The same applies to a figurative word that is the name of an operation in an API, such as
+  "borrow" in a connection pool. The first time it appears, follow it with the literal
+  meaning: "borrows a connection (takes it for exclusive use until it is returned)".
 - State what would otherwise be left to implication: the conclusion, what you need from the
   user, and what the next action is.
 - Explain an uncommon acronym or piece of jargon the first time it appears.

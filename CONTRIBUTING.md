@@ -34,7 +34,7 @@ After a change to a rule, run the test cases of that skill. This calls a model a
 account:
 
 ```bash
-claude plugin eval skills/literal-mode --ablation none --runs 3 --no-publish
+claude plugin eval skills/literal-mode --ablation none --runs 3 --judge-model opus --no-publish
 ```
 
 ## Test cases

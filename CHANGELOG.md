@@ -11,6 +11,11 @@
   gets the actions first.
 - The assumption sentence goes near the start of the reply, and firm assessments get no
   hypothetical exception. Benchmark in `docs/benchmark.md`.
+- A figurative word that names an API operation ("borrow") is followed by its literal meaning
+  the first time it appears. The metaphor check accepts it in that case.
+- Interview defaults and both prompts match the new rules for missing information,
+  explanations and steps.
+- Test runs use Opus as the grader (`--judge-model opus`).
 - New test cases `proceeds-with-stated-assumption`, `everyday-howto-leads-with-action` and
   `delivers-requested-document-whole`.
 

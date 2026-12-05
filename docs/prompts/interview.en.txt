@@ -18,10 +18,10 @@ The nine questions and their defaults
 1. Language of replies and of names in code. Default: the interview language; code in English.
 2. Length and opening. Default: the answer in the first sentence, concise, detail on request.
 3. Wording. Default: literal, terms explained on first use, conclusion and next action stated.
-4. Order of an explanation. Default: principles, model, architecture, then example, with limits from the start.
-5. Missing information. Default: ask on high-impact decisions, decide trivial ones.
+4. Order of an explanation. Default: when I ask to understand something, principles, model, architecture, then example, with limits from the start; for "how do I", the actions first.
+5. Missing information. Default: proceed with a reasonable default and state it at the start; ask, at most two questions, only on structural or hard-to-reverse decisions.
 6. Choosing between options. Default: one recommendation and the deciding reason.
-7. Tasks with several steps. Default: one step, "Step 2 of 5", wait for confirmation.
+7. Tasks with several steps. Default: for tasks I carry out, one step, "Step 2 of 5", wait for confirmation; a plan or document I ask for comes whole.
 8. Layout, or prose to be heard through text-to-speech. Default: short paragraphs; lists and tables where they fit.
 9. Wording of a disagreement, and anything that should never appear. Default: direct, no polite filler.
 
